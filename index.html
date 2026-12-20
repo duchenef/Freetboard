@@ -2,42 +2,48 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0, user-scalable=yes">
     <meta name="screen-orientation" content="landscape">
-    <meta name="theme-color" content="#1a1a1a">
-    <title>Freetboard - Guitar Fretboard Visualizer</title>
+    <meta name="theme-color" content="#141414">
+    <meta name="description" content="Freetboard is a free interactive fretboard visualizer for scales, chords, tunings, and practice playback.">
+    <meta property="og:title" content="Freetboard">
+    <meta property="og:description" content="Interactive fretboard visualizer for scales, chords, and practice playback.">
+    <meta property="og:url" content="https://freetboard.online/">
+    <meta property="og:type" content="website">
+    <title>Freetboard</title>
+    <link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jolly+Lodger&display=swap" rel="stylesheet">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Jolly+Lodger&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./public/styles.css?v=design15">
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFJY2RZ6F7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-PFJY2RZ6F7');
-</script>
 <body>
-    <div class="orientation-warning">
-        <p>Please rotate your device to landscape mode for the best experience.</p>
-    </div>
     <div class="container">
         <header>
-            <div class="header-left">
+            <div class="identity-row">
                 <div class="title-container">
                     <h1 class="desktop-title">Freetboard</h1>
                     <h1 class="mobile-title">Fboard</h1>
-                        <div class="version-history-popup">
-                            <div class="version-history-content">
+                    <div class="version-history-popup" role="dialog" aria-label="Version history">
+                        <div class="version-history-content">
+                            <div class="version-history-header">
                                 <h3>Version History</h3>
-                                <div class="version-history-list">
+                                <button type="button" class="version-history-close" aria-label="Close version history">Close</button>
+                            </div>
+                            <div class="version-history-list">
+                                <div class="version-entry">3.4.14 (261220)<span class="version-desc">Chord tones and CAGED start off; hidden controls and overlays can be remembered</span></div>
+                                <div class="version-entry">3.4.13 (261220)<span class="version-desc">Click a group title to hide its controls</span></div>
+                                <div class="version-entry">3.4.12 (261220)<span class="version-desc">CAGED shapes on the current scale</span></div>
+                                <div class="version-entry">3.4.11 (261220)<span class="version-desc">Fret range sliders under the neck</span></div>
+                                <div class="version-entry">3.4.10 (261220)<span class="version-desc">Fret window, click to hear, chord tones on the current scale</span></div>
+                                <div class="version-entry">3.4.09 (261220)<span class="version-desc">Bugfixes: mode changes, lefties, 9ths, instruments, frets</span></div>
+                                <div class="version-entry">3.4.08 (260501)<span class="version-desc">Pattern generator can now be set as notes are playing</span></div>
+                                <div class="version-entry">3.4.07 (260501)<span class="version-desc">Double-click on a note now hightlights all its positions</span></div>
+                                <div class="version-entry">3.4.06 (260430)<span class="version-desc">Improved UI</span></div>
+                                <div class="version-entry">3.4.02 (260428)<span class="version-desc">Improved pattern playback, count-in, manual tempo</span></div>
+                                <div class="version-entry">3.4.01 (260424)<span class="version-desc">Loop/spacebar playback, new instruments, exact pitch/note flash</span></div>
+                                <div class="version-entry">3.3.02 (260424)<span class="version-desc">New color palette, Root not circling</span></div>
+                                <div class="version-entry">3.3.01 (260423)<span class="version-desc">Played notes now flash on fretboard</span></div>
                                 <div class="version-entry">3.2.04 (250523)<span class="version-desc">Bugfix: scale/chord buttons are now reset buttons</span></div>
                                 <div class="version-entry">3.2.03 (250520)<span class="version-desc">Bugfix: scale notes colors after reset and exported image</span></div>
                                 <div class="version-entry">3.2.02 (250519)<span class="version-desc">Bugfix: dropdown</span></div>
@@ -48,246 +54,520 @@
                                 <div class="version-entry">2.9.03 (250423)<span class="version-desc">fusion of arpeggio and chord modes</span></div>
                                 <div class="version-entry">2.9.02 (250423)<span class="version-desc">layout and bugfixes</span></div>
                                 <div class="version-entry">2.8.04 (250420)<span class="version-desc">quick and dirty left handed mode</span></div>
-                                <div class="version-entry">2.8.03 (250419)<span class="version-desc">color palette for user selected notes, bugfixes</span></div>
-                                <div class="version-entry">2.8.02 (250416)<span class="version-desc">bug fixes (b/# and N/D), scale degrees for all scales</span></div>
-                                <div class="version-entry">2.8.01 (250412)<span class="version-desc">4 note chords in chords mode</span></div>
-                                <div class="version-entry">2.7.04 (250412)<span class="version-desc">revised layout</span></div>
-                                <div class="version-entry">2.7.03 (250412)<span class="version-desc">exotic scales</span></div>
-                                <div class="version-entry">2.7.02 (250410)<span class="version-desc">metronome, layout fixes</span></div>
-                                <div class="version-entry">2.7.01 (250408)<span class="version-desc">notes/degrees toggle button</span></div>
-                                </div>
-                                <h3>In the pipe</h3>
-                                <div class="version-history-list">
-                                    <div class="version-entry">-<span class="version-desc">show harmonized scale degrees</span></div>
-                                    <div class="version-entry">-<span class="version-desc">Mobile layout phase 2, specially fret numbers</span></div>
                             </div>
-                            <p class="privacy-notice">Freetboard is completely free to use and always will be. We do not collect any personal data or use cookies. All computations are performed locally in your browser. Please <a href="https://www.paypal.com/donate/?business=9R5RYJE64P95N&no_recurring=1&item_name=You+may+donate+1%E2%82%AC+%28or+more%29+to+support+Freetoard.+This+is+of+course+entirely+optional.&currency_code=EUR" target="_blank">buy me a coffee</a> if you like the app</p>
-                        </div>
-                    </div>
-                    <a href="https://www.paypal.com/donate/?business=9R5RYJE64P95N&no_recurring=1&item_name=You+may+donate+1%E2%82%AC+%28or+more%29+to+support+Freetoard.+This+is+of+course+entirely+optional.&currency_code=EUR" target="_blank" class="donate-btn">
-                        <span>Buy me a coffee</span>
-                    </a>
-                </div>
-            </div>
-            <div class="header-right">
-                <div class="header-buttons">
-                    <div class="button-group">
-                        <button id="resetNotesBtn" class="reset-btn">
-                            <img src="icons/reset.svg" alt="Reset" class="button-icon">
-                        </button>
-                        <div class="color-palette">
-                            <button class="color-btn" data-color="#006400" style="background-color: #006400;"></button>
-                            <button class="color-btn" data-color="#FF0000" style="background-color: #FF0000;"></button>
-                            <button class="color-btn" data-color="#ff6b1a" style="background-color: #ff6b1a;"></button>
-                            <button class="color-btn" data-color="#FF69B4" style="background-color: #FF69B4;"></button>
-                            <button class="color-btn" data-color="#9400D3" style="background-color: #9400D3;"></button>
-                            <button class="color-btn" data-color="#008080" style="background-color: #008080;"></button>
                         </div>
                     </div>
                 </div>
                 <div class="mode-selector">
-                    <button id="resetScaleBtn" hidden class="reset-btn mode-btn">
-                        <img src="icons/reset.svg" alt="Reset" class="button-icon">
+                    <button id="resetScaleBtn" hidden class="reset-btn mode-btn" type="button">
+                        <img src="./public/icons/reset.svg" alt="Reset" class="button-icon">
                     </button>
-                    <button class="mode-btn active" data-mode="scale" data-tooltip="mode">
-                        <img src="icons/music-note.svg" alt="Scales" class="button-icon">
+                    <button class="mode-btn active" data-mode="scale" data-tooltip="mode" type="button">
+                        <img src="./public/icons/music-note.svg" alt="" class="button-icon">
+                        <span>Scales</span>
                     </button>
-                    <button class="mode-btn" data-mode="chord" data-tooltip="mode">
-                        <img src="icons/minuet-chords.svg" alt="Chords" class="button-icon">
-                    </button>
-                </div>
-                <div class="export-group-container">
-                    <input type="text" id="viewTitle" class="view-title-input" placeholder="Name view">
-                    <button id="exportBtn" class="export-btn">
-                        <img src="icons/document-export.svg" alt="Export" class="button-icon">
+                    <button class="mode-btn" data-mode="chord" data-tooltip="mode" type="button">
+                        <img src="./public/icons/minuet-chords.svg" alt="" class="button-icon">
+                        <span>Chords</span>
                     </button>
                 </div>
-                <div class="playback-container">
-                    <div class="button-group tempo-controls">
-                        <button id="decreaseTempo" class="metronome-btn">-</button>
-                        <button id="toggleMetronome" class="metronome-btn">120 BPM</button>
-                        <button id="increaseTempo" class="metronome-btn">+</button>
+                <input type="text" id="viewTitle" class="view-title-input header-title-input" placeholder="Name view" aria-label="View name">
+                <div class="identity-actions">
+                    <button id="exportBtn" class="export-btn" type="button" aria-label="Export current view to PNG">
+                        <img src="./public/icons/document-export.svg" alt="" class="button-icon">
+                    </button>
+                    <a href="https://www.paypal.com/donate/?business=9R5RYJE64P95N&no_recurring=1&item_name=You+may+donate+1%E2%82%AC+%28or+more%29+to+support+Freetoard.+This+is+of+course+entirely+optional.&currency_code=EUR" target="_blank" class="donate-btn" aria-label="Buy me a coffee if you like the app">
+                        <span>Donate</span>
+                    </a>
+                    <div class="settings-container">
+                        <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false">
+                            <img src="./public/icons/settings.svg" alt="" class="button-icon">
+                        </button>
+                        <div id="settingsPanel" class="settings-panel" aria-hidden="true">
+                            <div class="settings-panel-title">Settings</div>
+                            <div class="settings-subheader">Load defaults</div>
+                            <label class="settings-field">
+                                <span>Default instrument on load</span>
+                                <select id="settingsDefaultInstrument">
+                                    <option value="6string">Guitar (6 string), standard</option>
+                                    <option value="6string-drop-d">Guitar (6 string), Drop D</option>
+                                    <option value="6string-drop-c">Guitar (6 string), Drop C</option>
+                                    <option value="6string-double-drop-d">Guitar (6 string), Double Drop D</option>
+                                    <option value="6string-dadgad">Guitar (6 string), DADGAD</option>
+                                    <option value="6string-open-e">Guitar (6 string), Open E</option>
+                                    <option value="6string-open-g">Guitar (6 string), Open G</option>
+                                    <option value="baritone-6string">Baritone Guitar (6 string)</option>
+                                    <option value="7string">Guitar (7 string)</option>
+                                    <option value="8string">Guitar (8 string)</option>
+                                    <option value="bass">Bass (4 string)</option>
+                                    <option value="5stringbass">Bass (5 string)</option>
+                                    <option value="6stringbass">Bass (6 string)</option>
+                                    <option value="tenor-banjo">Banjo, 4-string</option>
+                                    <option value="banjo5">Banjo, 5-string</option>
+                                    <option value="dulcimer">Dulcimer, appalachian</option>
+                                    <option value="guitalele">Guitalele</option>
+                                    <option value="irish-bouzouki">Irish Bouzouki</option>
+                                    <option value="mandocello">Mandocello</option>
+                                    <option value="mandola">Mandola</option>
+                                    <option value="mandolin">Mandolin</option>
+                                    <option value="ukulele">Ukulele</option>
+                                    <option value="baritone-ukulele">Ukulele, baritone</option>
+                                    <option value="oud-arabic">Oud, Arabic</option>
+                                    <option value="oud-turkish">Oud, Turkish</option>
+                                </select>
+                            </label>
+                            <label class="settings-field">
+                                <span>Default key on load</span>
+                                <select id="settingsDefaultRoot">
+                                    <option value="C">C</option>
+                                    <option value="C#">C#</option>
+                                    <option value="D">D</option>
+                                    <option value="D#">D#</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="F#">F#</option>
+                                    <option value="G">G</option>
+                                    <option value="G#">G#</option>
+                                    <option value="A">A</option>
+                                    <option value="A#">A#</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </label>
+                            <label class="settings-field">
+                                <span>Default scale on load</span>
+                                <select id="settingsDefaultScale">
+                                    <option value="major">Major</option>
+                                    <option value="dorian">Dorian</option>
+                                    <option value="phrygian">Phrygian</option>
+                                    <option value="lydian">Lydian</option>
+                                    <option value="mixolydian">Mixolydian</option>
+                                    <option value="natural-minor">Natural Minor (Aeolian)</option>
+                                    <option value="locrian">Locrian</option>
+                                    <option value="melodic-minor">Melodic Minor</option>
+                                    <option value="dorian-b2">Dorian b2</option>
+                                    <option value="lydian-augmented">Lydian Augmented</option>
+                                    <option value="lydian-dominant">Lydian Dominant</option>
+                                    <option value="mixolydian-b6">Mixolydian b6</option>
+                                    <option value="locrian-sharp2">Locrian #2</option>
+                                    <option value="altered">Altered</option>
+                                    <option value="harmonic-minor">Harmonic Minor</option>
+                                    <option value="locrian-natural6">Locrian Natural 6</option>
+                                    <option value="ionian-augmented">Ionian Augmented</option>
+                                    <option value="dorian-sharp4">Dorian #4</option>
+                                    <option value="phrygian-dominant">Phrygian Dominant</option>
+                                    <option value="lydian-sharp2">Lydian #2</option>
+                                    <option value="ultralocrian">Ultralocrian</option>
+                                    <option value="minor-pentatonic">Minor Pentatonic</option>
+                                    <option value="major-pentatonic">Major Pentatonic</option>
+                                    <option value="blues">Blues</option>
+                                    <option value="whole-tone">Whole Tone</option>
+                                    <option value="diminished">Diminished</option>
+                                    <option value="augmented">Augmented</option>
+                                    <option value="hungarian-gypsy-minor">Hungarian Gypsy Minor</option>
+                                    <option value="javanese">Javanese</option>
+                                    <option value="neapolitan">Neapolitan</option>
+                                    <option value="arabian">Arabian</option>
+                                    <option value="oriental">Oriental</option>
+                                    <option value="koromogae">Koromogae</option>
+                                    <option value="chinese">Chinese</option>
+                                    <option value="persian">Persian</option>
+                                    <option value="spanish-gypsy">Spanish Gypsy</option>
+                                    <option value="egyptian">Egyptian</option>
+                                    <option value="hungarian-gypsy">Hungarian Gypsy</option>
+                                    <option value="byzantine">Byzantine</option>
+                                    <option value="hindu">Hindu</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </label>
+                            <div class="settings-subheader">Remember</div>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistTempo" checked><span>Tempo</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistCountIn" checked><span>Count-in</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistLoop" checked><span>Loop</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistNotesPerBeat" checked><span>Notes per beat</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistDirection" checked><span>Playback direction</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistPatternLength" checked><span>Notes per pattern</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistDegreeJump" checked><span>Degree jump</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistPermutation" checked><span>Permutation</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistLeftHanded" checked><span>Lefties mode</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistAlternateTuning" checked><span>Alternate tuning</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistNotation" checked><span>Flat/Sharp</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistNoteDegreeDisplay" checked><span>N/D</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistCollapsedGroups" checked><span>Control groups</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistOverlayChord" checked><span>Chord tones</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistCagedShape" checked><span>CAGED</span></label>
+                            <div class="settings-subheader">Playback</div>
+                            <label class="settings-check"><input type="checkbox" id="settingsExcludeOpenStringsFlash"><span>Exclude open strings from flashing</span></label>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+            <div class="practice-row">
+                <div class="practice-cluster">
+                    <span class="practice-label">Tempo</span>
+                    <div class="button-group tempo-controls">
+                        <button id="decreaseTempo" class="metronome-btn" type="button" aria-label="Decrease tempo">-</button>
+                        <button id="toggleMetronome" class="metronome-btn" type="button" aria-label="Start or stop metronome"><span id="metronomeTempoValue" contenteditable="true" spellcheck="false" aria-label="BPM">120</span> <img src="./public/icons/metronome.svg" alt="" class="button-icon"></button>
+                        <button id="increaseTempo" class="metronome-btn" type="button" aria-label="Increase tempo">+</button>
+                    </div>
+                </div>
+                <div class="practice-cluster">
+                    <span class="practice-label">Play</span>
                     <div class="button-group playback-controls">
-                        <button id="playScale" class="metronome-btn">▶</button>
-                        <button id="notesPerBeat" class="metronome-btn">1/4</button>
-                        <button id="octaveRange" class="metronome-btn">1 Oct</button>
-                        <button id="directionBtn" class="metronome-btn">Up</button>
-                        <button id="intervalBtn" class="metronome-btn">1st</button>
-                        <button id="patternBtn" class="metronome-btn">1</button>
-                        <button id="permLeft" class="metronome-btn">&#9664;</button>
-                        <button id="permDisplay" class="metronome-btn" disabled>1234</button>
-                        <button id="permRight" class="metronome-btn">&#9654;</button>
+                        <button id="countInToggle" class="metronome-btn" type="button" aria-label="Count-in off" aria-pressed="false">
+                            <img src="./public/icons/count-in.svg" alt="" class="button-icon">
+                        </button>
+                        <button id="playScale" class="metronome-btn" type="button" aria-label="Play current scale">▶</button>
+                        <button id="loopPlayback" class="metronome-btn" type="button" aria-label="Loop playback off" aria-pressed="false">
+                            <img src="./public/icons/loop.svg" alt="" class="button-icon">
+                        </button>
+                    </div>
+                </div>
+                <div class="practice-cluster pattern-cluster">
+                    <span class="practice-label">Pattern</span>
+                    <div class="pattern-output">
+                        <div class="button-group playback-controls pattern-controls">
+                            <button id="notesPerBeat" class="metronome-btn" type="button" aria-label="Notes per beat" title="Notes per beat">1/4</button>
+                            <button id="octaveRange" class="metronome-btn" type="button" aria-label="Octave range" title="Octave range">1 Oct</button>
+                            <button id="directionBtn" class="metronome-btn" type="button" aria-label="Playback direction" title="Playback direction">Up</button>
+                            <button id="patternBtn" class="metronome-btn" type="button" aria-label="Number of notes in pattern" title="Number of notes in pattern">1</button>
+                            <button id="intervalBtn" class="metronome-btn" type="button" aria-label="Degree jump between patterns" title="Degree jump between patterns">1st</button>
+                            <button id="permLeft" class="metronome-btn" type="button" aria-label="Previous permutation">&#9664;</button>
+                            <button id="permDisplay" class="metronome-btn" type="button" aria-label="Permutation">1234</button>
+                            <button id="permRight" class="metronome-btn" type="button" aria-label="Next permutation">&#9654;</button>
+                        </div>
+                        <div id="noteSequenceDisplay" class="note-sequence-display" aria-live="polite">Sequence preview appears here</div>
                     </div>
                 </div>
             </div>
         </header>
 
         <div class="controls">
-            <!-- Scale Mode Controls -->
             <div class="scale-selector mode-content active" data-mode="scale">
-                <div class="scale-row">
-                    <button class="scale-btn" data-scale="major">Major</button>
-                    <button class="scale-btn" data-scale="dorian">Dorian</button>
-                    <button class="scale-btn" data-scale="phrygian">Phrygian</button>
-                    <button class="scale-btn" data-scale="lydian">Lydian</button>
-                    <button class="scale-btn" data-scale="mixolydian">Mixolydian</button>
-                    <button class="scale-btn" data-scale="natural-minor">Natural Minor</button>
-                    <button class="scale-btn" data-scale="locrian">Locrian</button>
-                </div>
-                <div class="scale-row">
-                    <div class="melodic-minor-dropdown">
-                        <button class="scale-btn dropdown-toggle" data-scale="melodic-minor">Melodic Minor</button>
+                <div class="practice-cluster">
+                    <span class="practice-label">Scale</span>
+                    <div class="scale-row">
+                    <div class="major-modes-dropdown">
+                        <button class="scale-btn dropdown-toggle" data-scale="major" type="button">Major + Modes</button>
                         <div class="dropdown-content">
-                            <button class="scale-btn" data-scale="melodic-minor">Melodic Minor</button>
-                            <button class="scale-btn" data-scale="dorian-b2">Dorian b2</button>
-                            <button class="scale-btn" data-scale="lydian-augmented">Lydian Augmented</button>
-                            <button class="scale-btn" data-scale="lydian-dominant">Lydian Dominant</button>
-                            <button class="scale-btn" data-scale="mixolydian-b6">Mixolydian b6</button>
-                            <button class="scale-btn" data-scale="locrian-sharp2">Locrian #2</button>
-                            <button class="scale-btn" data-scale="altered">Altered</button>
+                            <button class="scale-btn" data-scale="major" type="button">Major (default)</button>
+                            <button class="scale-btn" data-scale="dorian" type="button">Dorian</button>
+                            <button class="scale-btn" data-scale="phrygian" type="button">Phrygian</button>
+                            <button class="scale-btn" data-scale="lydian" type="button">Lydian</button>
+                            <button class="scale-btn" data-scale="mixolydian" type="button">Mixolydian</button>
+                            <button class="scale-btn" data-scale="natural-minor" type="button">Natural Minor (Aeolian)</button>
+                            <button class="scale-btn" data-scale="locrian" type="button">Locrian</button>
+                        </div>
+                    </div>
+                    <div class="melodic-minor-dropdown">
+                        <button class="scale-btn dropdown-toggle" data-scale="melodic-minor" type="button">Melodic Minor</button>
+                        <div class="dropdown-content">
+                            <button class="scale-btn" data-scale="melodic-minor" type="button">Melodic Minor</button>
+                            <button class="scale-btn" data-scale="dorian-b2" type="button">Dorian b2</button>
+                            <button class="scale-btn" data-scale="lydian-augmented" type="button">Lydian Augmented</button>
+                            <button class="scale-btn" data-scale="lydian-dominant" type="button">Lydian Dominant</button>
+                            <button class="scale-btn" data-scale="mixolydian-b6" type="button">Mixolydian b6</button>
+                            <button class="scale-btn" data-scale="locrian-sharp2" type="button">Locrian #2</button>
+                            <button class="scale-btn" data-scale="altered" type="button">Altered</button>
                         </div>
                     </div>
                     <div class="harmonic-minor-dropdown">
-                        <button class="scale-btn dropdown-toggle" data-scale="harmonic-minor">Harmonic Minor</button>
+                        <button class="scale-btn dropdown-toggle" data-scale="harmonic-minor" type="button">Harmonic Minor</button>
                         <div class="dropdown-content">
-                            <button class="scale-btn" data-scale="harmonic-minor">Harmonic Minor</button>
-                            <button class="scale-btn" data-scale="locrian-natural6">Locrian Natural 6</button>
-                            <button class="scale-btn" data-scale="ionian-augmented">Ionian Augmented</button>
-                            <button class="scale-btn" data-scale="dorian-sharp4">Dorian #4</button>
-                            <button class="scale-btn" data-scale="phrygian-dominant">Phrygian Dominant</button>
-                            <button class="scale-btn" data-scale="lydian-sharp2">Lydian #2</button>
-                            <button class="scale-btn" data-scale="ultralocrian">Ultralocrian</button>
+                            <button class="scale-btn" data-scale="harmonic-minor" type="button">Harmonic Minor</button>
+                            <button class="scale-btn" data-scale="locrian-natural6" type="button">Locrian Natural 6</button>
+                            <button class="scale-btn" data-scale="ionian-augmented" type="button">Ionian Augmented</button>
+                            <button class="scale-btn" data-scale="dorian-sharp4" type="button">Dorian #4</button>
+                            <button class="scale-btn" data-scale="phrygian-dominant" type="button">Phrygian Dominant</button>
+                            <button class="scale-btn" data-scale="lydian-sharp2" type="button">Lydian #2</button>
+                            <button class="scale-btn" data-scale="ultralocrian" type="button">Ultralocrian</button>
                         </div>
                     </div>
                     <div class="pentatonic-dropdown">
-                        <button class="scale-btn dropdown-toggle" data-scale="minor-pentatonic">Pentatonic</button>
+                        <button class="scale-btn dropdown-toggle" data-scale="minor-pentatonic" type="button">Pentatonic</button>
                         <div class="dropdown-content">
-                            <button class="scale-btn" data-scale="minor-pentatonic">Minor Pentatonic</button>
-                            <button class="scale-btn" data-scale="blues">Blues</button>
-                            <button class="scale-btn" data-scale="major-pentatonic">Maj. Pentatonic</button>
+                            <button class="scale-btn" data-scale="minor-pentatonic" type="button">Minor Pentatonic</button>
+                            <button class="scale-btn" data-scale="blues" type="button">Blues</button>
+                            <button class="scale-btn" data-scale="major-pentatonic" type="button">Maj. Pentatonic</button>
                         </div>
                     </div>
-                    <button class="scale-btn" data-scale="whole-tone">Whole Tone</button>
-                    <button class="scale-btn" data-scale="diminished">Diminished</button>
-                    <button class="scale-btn" data-scale="augmented">Augmented</button>
+                    <button class="scale-btn" data-scale="whole-tone" type="button">Whole Tone</button>
+                    <button class="scale-btn" data-scale="diminished" type="button">Diminished</button>
+                    <button class="scale-btn" data-scale="augmented" type="button">Augmented</button>
                     <div class="special-scales-dropdown">
-                        <button class="scale-btn dropdown-btn">Exotic</button>
+                        <button class="scale-btn dropdown-btn" type="button">Exotic</button>
                         <div class="dropdown-content">
-                            <button class="scale-btn" data-scale="hungarian-gypsy-minor">Hungarian Gypsy Minor (1 2 b3 #4 5 b6 7)</button>
-                            <button class="scale-btn" data-scale="javanese">Javanese (1 b2 b3 4 5 6 b7)</button>
-                            <button class="scale-btn" data-scale="neapolitan">Neapolitan (1 b2 b3 4 5 b6 7)</button>
-                            <button class="scale-btn" data-scale="arabian">Arabian (1 2 3 4 4 b5 b6 b7)</button>
-                            <button class="scale-btn" data-scale="oriental">Oriental (1 b2 3 4 b5 b6 b7)</button>
-                            <button class="scale-btn" data-scale="koromogae">Koromogae (1 b2 4 5 b6)</button>
-                            <button class="scale-btn" data-scale="chinese">Chinese (1 3 #4 5 7)</button>
-                            <button class="scale-btn" data-scale="persian">Persian (1 b2 3 4 b5 b6 7)</button>
-                            <button class="scale-btn" data-scale="spanish-gypsy">Spanish Gypsy (1 b2 3 4 5 b6 b7)</button>
-                            <button class="scale-btn" data-scale="egyptian">Egyptian (1 2 4 5 b7)</button>
-                            <button class="scale-btn" data-scale="hungarian-gypsy">Hungarian Gypsy (1 b2 3 4 5 b6 7)</button>
-                            <button class="scale-btn" data-scale="byzantine">Byzantine (1 b2 3 4 5 b6 7)</button>
-                            <button class="scale-btn" data-scale="hindu">Hindu (1 2 3 4 5 b6 b7)</button>
+                            <button class="scale-btn" data-scale="hungarian-gypsy-minor" type="button">Hungarian Gypsy Minor</button>
+                            <button class="scale-btn" data-scale="javanese" type="button">Javanese</button>
+                            <button class="scale-btn" data-scale="neapolitan" type="button">Neapolitan</button>
+                            <button class="scale-btn" data-scale="arabian" type="button">Arabian</button>
+                            <button class="scale-btn" data-scale="oriental" type="button">Oriental</button>
+                            <button class="scale-btn" data-scale="koromogae" type="button">Koromogae</button>
+                            <button class="scale-btn" data-scale="chinese" type="button">Chinese</button>
+                            <button class="scale-btn" data-scale="persian" type="button">Persian</button>
+                            <button class="scale-btn" data-scale="spanish-gypsy" type="button">Spanish Gypsy</button>
+                            <button class="scale-btn" data-scale="egyptian" type="button">Egyptian</button>
+                            <button class="scale-btn" data-scale="hungarian-gypsy" type="button">Hungarian Gypsy</button>
+                            <button class="scale-btn" data-scale="byzantine" type="button">Byzantine</button>
+                            <button class="scale-btn" data-scale="hindu" type="button">Hindu</button>
                         </div>
                     </div>
-                    <button class="scale-btn" data-scale="custom">Custom</button>
+                    <button class="scale-btn" data-scale="custom" type="button">Custom</button>
+                    </div>
                 </div>
-                <div class="scale-row custom-intervals" style="display: none;">
-                    <button class="interval-btn" data-interval="0">P1</button>
-                    <button class="interval-btn" data-interval="1">m2/A1</button>
-                    <button class="interval-btn" data-interval="2">M2/d3</button>
-                    <button class="interval-btn" data-interval="3">m3/A2</button>
-                    <button class="interval-btn" data-interval="4">M3/d4</button>
-                    <button class="interval-btn" data-interval="5">P4/A3</button>
-                    <button class="interval-btn" data-interval="6">d5/A4</button>
-                    <button class="interval-btn" data-interval="7">P5/d6</button>
-                    <button class="interval-btn" data-interval="8">m6/A5</button>
-                    <button class="interval-btn" data-interval="9">M6/d7</button>
-                    <button class="interval-btn" data-interval="10">m7/A6</button>
-                    <button class="interval-btn" data-interval="11">M7/d8</button>
+                <div class="scale-overlay-row">
+                <div class="practice-cluster overlay-chord">
+                    <span class="practice-label">Chord tones</span>
+                    <div class="chord-row">
+                        <button class="overlay-chord-btn active" data-overlay="off" type="button">Off</button>
+                        <button class="overlay-chord-btn" data-overlay="major" type="button">Major</button>
+                        <button class="overlay-chord-btn" data-overlay="minor" type="button">Minor</button>
+                        <button class="overlay-chord-btn" data-overlay="7" type="button">7</button>
+                        <button class="overlay-chord-btn" data-overlay="maj7" type="button">Maj7</button>
+                        <button class="overlay-chord-btn" data-overlay="min7" type="button">Min7</button>
+                        <div class="overlay-chords-dropdown">
+                            <button class="overlay-chord-btn dropdown-btn" type="button">More</button>
+                            <div class="dropdown-content">
+                                <button class="overlay-chord-btn" data-overlay="diminished" type="button">Dim</button>
+                                <button class="overlay-chord-btn" data-overlay="augmented" type="button">Aug</button>
+                                <button class="overlay-chord-btn" data-overlay="m7b5" type="button">m7b5</button>
+                                <button class="overlay-chord-btn" data-overlay="dim7" type="button">Dim7</button>
+                                <button class="overlay-chord-btn" data-overlay="9" type="button">9</button>
+                                <button class="overlay-chord-btn" data-overlay="maj9" type="button">Maj9</button>
+                                <button class="overlay-chord-btn" data-overlay="min9" type="button">Min9</button>
+                                <button class="overlay-chord-btn" data-overlay="7sharp5" type="button">7#5</button>
+                                <button class="overlay-chord-btn" data-overlay="7flat5" type="button">7b5</button>
+                                <button class="overlay-chord-btn" data-overlay="7sharp9" type="button">7#9</button>
+                                <button class="overlay-chord-btn" data-overlay="7flat9" type="button">7b9</button>
+                                <button class="overlay-chord-btn" data-overlay="aug7" type="button">Aug7</button>
+                                <button class="overlay-chord-btn" data-overlay="sus2" type="button">Sus2</button>
+                                <button class="overlay-chord-btn" data-overlay="sus4" type="button">Sus4</button>
+                                <button class="overlay-chord-btn" data-overlay="7sus4" type="button">7Sus4</button>
+                            </div>
+                        </div>
+                        <label class="overlay-root-field">
+                            <span>Root</span>
+                            <select id="overlayChordRoot" aria-label="Chord tone root">
+                                <option value="follow">Key</option>
+                                <option value="C">C</option>
+                                <option value="C#">C#</option>
+                                <option value="D">D</option>
+                                <option value="D#">D#</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="F#">F#</option>
+                                <option value="G">G</option>
+                                <option value="G#">G#</option>
+                                <option value="A">A</option>
+                                <option value="A#">A#</option>
+                                <option value="B">B</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="practice-cluster caged-cluster">
+                    <span class="practice-label">CAGED</span>
+                    <div class="chord-row">
+                        <button class="caged-btn active" data-caged="off" type="button">Off</button>
+                        <button class="caged-btn" data-caged="C" type="button">C</button>
+                        <button class="caged-btn" data-caged="A" type="button">A</button>
+                        <button class="caged-btn" data-caged="G" type="button">G</button>
+                        <button class="caged-btn" data-caged="E" type="button">E</button>
+                        <button class="caged-btn" data-caged="D" type="button">D</button>
+                        <button class="caged-btn" data-caged="all" type="button">All</button>
+                    </div>
+                </div>
+                </div>
+                <div class="practice-cluster custom-intervals" style="display: none;">
+                    <span class="practice-label">Intervals</span>
+                    <div class="scale-row">
+                    <button class="interval-btn" data-interval="0" type="button">P1</button>
+                    <button class="interval-btn" data-interval="1" type="button">m2/A1</button>
+                    <button class="interval-btn" data-interval="2" type="button">M2/d3</button>
+                    <button class="interval-btn" data-interval="3" type="button">m3/A2</button>
+                    <button class="interval-btn" data-interval="4" type="button">M3/d4</button>
+                    <button class="interval-btn" data-interval="5" type="button">P4/A3</button>
+                    <button class="interval-btn" data-interval="6" type="button">d5/A4</button>
+                    <button class="interval-btn" data-interval="7" type="button">P5/d6</button>
+                    <button class="interval-btn" data-interval="8" type="button">m6/A5</button>
+                    <button class="interval-btn" data-interval="9" type="button">M6/d7</button>
+                    <button class="interval-btn" data-interval="10" type="button">m7/A6</button>
+                    <button class="interval-btn" data-interval="11" type="button">M7/d8</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Chord Mode Controls -->
             <div class="chord-selector mode-content" data-mode="chord">
-                <div class="chord-row">
-                    <button class="chord-btn" data-chord="major">Major</button>
-                    <button class="chord-btn" data-chord="minor">Minor</button>
-                    <button class="chord-btn" data-chord="diminished">Dim</button>
-                    <button class="chord-btn" data-chord="augmented">Aug</button>
-                    <button class="chord-btn" data-chord="maj7">Maj7</button>
-                    <button class="chord-btn" data-chord="min7">Min7</button>
-                    <button class="chord-btn" data-chord="7">7</button>
-                    <button class="chord-btn" data-chord="m7b5">m7b5</button>
-                    <button class="chord-btn" data-chord="dim7">Dim7</button>
+                <div class="practice-cluster">
+                    <span class="practice-label">Chord</span>
+                    <div class="chord-row">
+                    <button class="chord-btn" data-chord="major" type="button">Major</button>
+                    <button class="chord-btn" data-chord="minor" type="button">Minor</button>
+                    <button class="chord-btn" data-chord="diminished" type="button">Dim</button>
+                    <button class="chord-btn" data-chord="augmented" type="button">Aug</button>
+                    <button class="chord-btn" data-chord="maj7" type="button">Maj7</button>
+                    <button class="chord-btn" data-chord="min7" type="button">Min7</button>
+                    <button class="chord-btn" data-chord="7" type="button">7</button>
+                    <button class="chord-btn" data-chord="m7b5" type="button">m7b5</button>
+                    <button class="chord-btn" data-chord="dim7" type="button">Dim7</button>
                     <div class="special-chords-dropdown">
-                        <button class="chord-btn dropdown-btn">More</button>
+                        <button class="chord-btn dropdown-btn" type="button">More</button>
                         <div class="dropdown-content">
-                            <button class="chord-btn" data-chord="9">9</button>
-                            <button class="chord-btn" data-chord="maj9">Maj9</button>
-                            <button class="chord-btn" data-chord="min9">Min9</button>
-                            <button class="chord-btn" data-chord="7sharp5">7#5</button>
-                            <button class="chord-btn" data-chord="7flat5">7b5</button>
-                            <button class="chord-btn" data-chord="7sharp9">7#9</button>
-                            <button class="chord-btn" data-chord="7flat9">7b9</button>
-                            <button class="chord-btn" data-chord="aug7">Aug7</button>
-                            <button class="chord-btn" data-chord="sus2">Sus2</button>
-                            <button class="chord-btn" data-chord="sus4">Sus4</button>
-                            <button class="chord-btn" data-chord="7sus4">7Sus4</button>
+                            <button class="chord-btn" data-chord="9" type="button">9</button>
+                            <button class="chord-btn" data-chord="maj9" type="button">Maj9</button>
+                            <button class="chord-btn" data-chord="min9" type="button">Min9</button>
+                            <button class="chord-btn" data-chord="7sharp5" type="button">7#5</button>
+                            <button class="chord-btn" data-chord="7flat5" type="button">7b5</button>
+                            <button class="chord-btn" data-chord="7sharp9" type="button">7#9</button>
+                            <button class="chord-btn" data-chord="7flat9" type="button">7b9</button>
+                            <button class="chord-btn" data-chord="aug7" type="button">Aug7</button>
+                            <button class="chord-btn" data-chord="sus2" type="button">Sus2</button>
+                            <button class="chord-btn" data-chord="sus4" type="button">Sus4</button>
+                            <button class="chord-btn" data-chord="7sus4" type="button">7Sus4</button>
                         </div>
                     </div>
+                    </div>
                 </div>
-                <div class="string-toggles-row">
-                    <button class="string-toggle-btn active" data-string="1">1</button>
-                    <button class="string-toggle-btn active" data-string="2">2</button>
-                    <button class="string-toggle-btn active" data-string="3">3</button>
-                    <button class="string-toggle-btn" data-string="4">4</button>
-                    <button class="string-toggle-btn" data-string="5">5</button>
-                    <button class="string-toggle-btn" data-string="6">6</button>
-                    <button class="string-toggle-btn" data-string="7">7</button>
-                    <button class="string-toggle-btn" data-string="8">8</button>
-                    <button class="string-toggle-btn all-strings-btn" data-string="all">All</button>
+                <div class="practice-cluster">
+                    <span class="practice-label">Strings</span>
+                    <div class="string-toggles-row">
+                    <button class="string-toggle-btn active" data-string="1" type="button">1</button>
+                    <button class="string-toggle-btn active" data-string="2" type="button">2</button>
+                    <button class="string-toggle-btn active" data-string="3" type="button">3</button>
+                    <button class="string-toggle-btn" data-string="4" type="button">4</button>
+                    <button class="string-toggle-btn" data-string="5" type="button">5</button>
+                    <button class="string-toggle-btn" data-string="6" type="button">6</button>
+                    <button class="string-toggle-btn" data-string="7" type="button">7</button>
+                    <button class="string-toggle-btn" data-string="8" type="button">8</button>
+                    <button class="string-toggle-btn all-strings-btn" data-string="all" type="button">All</button>
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="fretboard-container">
             <div class="tuning-controls">
-                <button id="instrumentBtn" class="instrument-btn">6 String Guitar</button>
-                <div class="button-group">
-                    <button id="handednessToggle" class="mode-btn" data-tooltip="handedness">Lefties</button>
+                <div class="practice-cluster instrument-cluster">
+                    <span class="practice-label">Instrument</span>
+                    <button id="instrumentBtn" class="instrument-btn" type="button">Guitar</button>
+                    <div id="instrumentOptions" class="instrument-options">
+                        <div class="instrument-submenu six-string-submenu">
+                            <button class="instrument-option instrument-submenu-toggle" type="button">Guitar (6 string tunings)</button>
+                            <div class="instrument-submenu-content">
+                                <button class="instrument-option" data-instrument="6string" type="button">Standard (E2-A2-D3-G3-B3-E4)</button>
+                                <button class="instrument-option" data-instrument="6string-drop-d" type="button">Drop D (D2-A2-D3-G3-B3-E4)</button>
+                                <button class="instrument-option" data-instrument="6string-drop-c" type="button">Drop C (C2-G2-C3-F3-A3-D4)</button>
+                                <button class="instrument-option" data-instrument="6string-double-drop-d" type="button">Double Drop D (D2-A2-D3-G3-B3-D4)</button>
+                                <button class="instrument-option" data-instrument="6string-dadgad" type="button">DADGAD (D2-A2-D3-G3-A3-D4)</button>
+                                <button class="instrument-option" data-instrument="6string-open-e" type="button">Open E (E2-B2-E3-G#3-B3-E4)</button>
+                                <button class="instrument-option" data-instrument="6string-open-g" type="button">Open G (D2-G2-D3-G3-B3-D4)</button>
+                            </div>
+                        </div>
+                        <button class="instrument-option" data-instrument="baritone-6string" type="button">Baritone Guitar - 6-String (B1-E2-A2-D3-F#3-B3)</button>
+                        <button class="instrument-option" data-instrument="7string" type="button">Guitar - 7-String (B1-E2-A2-D3-G3-B3-E4)</button>
+                        <button class="instrument-option" data-instrument="8string" type="button">Guitar - 8-String (F#1-B1-E2-A2-D3-G3-B3-E4)</button>
+                        <div class="instrument-submenu">
+                            <button class="instrument-option instrument-submenu-toggle" type="button">Bass guitars</button>
+                            <div class="instrument-submenu-content">
+                                <button class="instrument-option" data-instrument="bass" type="button">Bass Guitar - 4-String (E1-A1-D2-G2)</button>
+                                <button class="instrument-option" data-instrument="5stringbass" type="button">Bass Guitar - 5-String (B0-E1-A1-D2-G2)</button>
+                                <button class="instrument-option" data-instrument="6stringbass" type="button">Bass Guitar - 6-String (B0-E1-A1-D2-G2-C3)</button>
+                            </div>
+                        </div>
+                        <div class="instrument-submenu">
+                            <button class="instrument-option instrument-submenu-toggle" type="button">Banjos</button>
+                            <div class="instrument-submenu-content">
+                                <button class="instrument-option" data-instrument="tenor-banjo" type="button">Banjo, 4-string (C3-G3-D4-A4)</button>
+                                <button class="instrument-option" data-instrument="banjo5" type="button">Banjo, 5-string (D3-G3-B3-D4-G4)</button>
+                            </div>
+                        </div>
+                        <button class="instrument-option" data-instrument="dulcimer" type="button">Dulcimer, appalachian (D3-A3-D4)</button>
+                        <button class="instrument-option" data-instrument="guitalele" type="button">Guitalele (A2-D3-G3-C4-E4-A4)</button>
+                        <button class="instrument-option" data-instrument="irish-bouzouki" type="button">Irish Bouzouki (G2-D3-A3-D4)</button>
+                        <div class="instrument-submenu">
+                            <button class="instrument-option instrument-submenu-toggle" type="button">Mandolins</button>
+                            <div class="instrument-submenu-content">
+                                <button class="instrument-option" data-instrument="mandocello" type="button">Mandocello (C2-G2-D3-A3)</button>
+                                <button class="instrument-option" data-instrument="mandola" type="button">Mandola (C3-G3-D4-A4)</button>
+                                <button class="instrument-option" data-instrument="mandolin" type="button">Mandolin (G3-D4-A4-E5)</button>
+                            </div>
+                        </div>
+                        <div class="instrument-submenu">
+                            <button class="instrument-option instrument-submenu-toggle" type="button">Ukuleles</button>
+                            <div class="instrument-submenu-content">
+                                <button class="instrument-option" data-instrument="ukulele" type="button">Ukulele (G4-C4-E4-A4)</button>
+                                <button class="instrument-option" data-instrument="baritone-ukulele" type="button">Ukulele, baritone (D3-G3-B3-E4)</button>
+                            </div>
+                        </div>
+                        <div class="instrument-submenu">
+                            <button class="instrument-option instrument-submenu-toggle" type="button">Ouds</button>
+                            <div class="instrument-submenu-content">
+                                <button class="instrument-option" data-instrument="oud-arabic" type="button">Oud, Arabic (C2-F2-A2-D3-G3-C4)</button>
+                                <button class="instrument-option" data-instrument="oud-turkish" type="button">Oud, Turkish (D2-G2-B2-E3-A3-D4)</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="global-tuning-controls">
-                    <button id="tuneDownBtn" class="tune-btn">-</button>
-                    <button id="tuneUpBtn" class="tune-btn">+</button>
+                <div class="practice-cluster">
+                    <span class="practice-label">Handedness</span>
+                    <button id="handednessToggle" class="handedness-btn" data-tooltip="handedness" type="button">Lefties</button>
                 </div>
-                <button id="notationToggle" class="notation-btn" data-tooltip="sharp-flat">♯/♭</button>
-                <button id="degreeToggle" class="notation-btn" data-tooltip="notes-degrees">N/D</button>
-                <div class="key-selector">
-                    <button class="key-btn" data-key="C">C</button>
-                    <button class="key-btn" data-key="C#">C#</button>
-                    <button class="key-btn" data-key="D">D</button>
-                    <button class="key-btn" data-key="D#">D#</button>
-                    <button class="key-btn" data-key="E">E</button>
-                    <button class="key-btn" data-key="F">F</button>
-                    <button class="key-btn" data-key="F#">F#</button>
-                    <button class="key-btn" data-key="G">G</button>
-                    <button class="key-btn" data-key="G#">G#</button>
-                    <button class="key-btn" data-key="A">A</button>
-                    <button class="key-btn" data-key="A#">A#</button>
-                    <button class="key-btn" data-key="B">B</button>
+                <div class="practice-cluster">
+                    <span class="practice-label">Tuning</span>
+                    <div class="global-tuning-controls">
+                        <button id="tuneDownBtn" class="tune-btn" type="button" aria-label="Tune down">-</button>
+                        <button id="tuneUpBtn" class="tune-btn" type="button" aria-label="Tune up">+</button>
+                    </div>
+                </div>
+                <div class="practice-cluster">
+                    <span class="practice-label">Notation</span>
+                    <div class="notation-controls">
+                        <button id="notationToggle" class="notation-btn" data-tooltip="sharp-flat" type="button">♯/♭</button>
+                        <button id="degreeToggle" class="notation-btn" data-tooltip="notes-degrees" type="button">N/D</button>
+                    </div>
+                </div>
+                <div class="tuning-end">
+                    <div class="practice-cluster mark-notes">
+                        <span class="practice-label">Mark notes</span>
+                        <div class="button-group">
+                            <button id="resetNotesBtn" class="reset-btn" type="button" aria-label="Reset user-selected notes">
+                                <img src="./public/icons/reset.svg" alt="" class="button-icon">
+                            </button>
+                            <div class="color-palette" role="group" aria-label="Note colors">
+                                <button class="color-btn" type="button" data-color="#006400" style="background-color: #006400;" aria-label="Mark notes green"></button>
+                                <button class="color-btn" type="button" data-color="#FF0000" style="background-color: #FF0000;" aria-label="Mark notes red"></button>
+                                <button class="color-btn" type="button" data-color="#ff6b1a" style="background-color: #ff6b1a;" aria-label="Mark notes orange"></button>
+                                <button class="color-btn" type="button" data-color="#FF69B4" style="background-color: #FF69B4;" aria-label="Mark notes pink"></button>
+                                <button class="color-btn" type="button" data-color="#9400D3" style="background-color: #9400D3;" aria-label="Mark notes purple"></button>
+                                <button class="color-btn" type="button" data-color="#008080" style="background-color: #008080;" aria-label="Mark notes teal"></button>
+                            </div>
+                            <button id="playSelectedNotesBtn" class="metronome-btn" type="button" aria-label="Play user-selected notes">▶</button>
+                        </div>
+                    </div>
+                    <div class="practice-cluster">
+                        <span class="practice-label">Key</span>
+                        <div class="key-selector" role="group" aria-label="Key">
+                            <button class="key-btn" data-key="C" type="button">C</button>
+                            <button class="key-btn" data-key="C#" type="button">C#</button>
+                            <button class="key-btn" data-key="D" type="button">D</button>
+                            <button class="key-btn" data-key="D#" type="button">D#</button>
+                            <button class="key-btn" data-key="E" type="button">E</button>
+                            <button class="key-btn" data-key="F" type="button">F</button>
+                            <button class="key-btn" data-key="F#" type="button">F#</button>
+                            <button class="key-btn" data-key="G" type="button">G</button>
+                            <button class="key-btn" data-key="G#" type="button">G#</button>
+                            <button class="key-btn" data-key="A" type="button">A</button>
+                            <button class="key-btn" data-key="A#" type="button">A#</button>
+                            <button class="key-btn" data-key="B" type="button">B</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div id="instrumentOptions" class="instrument-options">
-                <button class="instrument-option" data-instrument="6string">6 String Guitar (EADGBE)</button>
-                <button class="instrument-option" data-instrument="7string">7 String Guitar (BEADGBE)</button>
-                <button class="instrument-option" data-instrument="8string">8 String Guitar (F#BEADGBE)</button>
-                <button class="instrument-option" data-instrument="bass">4 String Bass Guitar (EADG)</button>
-                <button class="instrument-option" data-instrument="5stringbass">5 String Bass Guitar (BEADG)</button>
-            </div>
+
             <div id="fretboard"></div>
         </div>
     </div>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-    <script src="app.js"></script>
+    <script src="./public/app.js?v=design15"></script>
 </body>
-</html> 
+</html>

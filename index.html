@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Jolly+Lodger&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./public/styles.css?v=design15">
+    <link rel="stylesheet" href="./public/styles.css?v=design44">
 </head>
 <body>
     <div class="container">
@@ -31,6 +31,31 @@
                                 <button type="button" class="version-history-close" aria-label="Close version history">Close</button>
                             </div>
                             <div class="version-history-list">
+                                <div class="version-entry">3.4.39 (261221)<span class="version-desc">Backing style can be Off for bass only; Pulse plays every beat</span></div>
+                                <div class="version-entry">3.4.38 (261221)<span class="version-desc">Chord changes start on the downbeat when a beat is running</span></div>
+                                <div class="version-entry">3.4.37 (261221)<span class="version-desc">Pattern generator starts on the downbeat when a beat is running</span></div>
+                                <div class="version-entry">3.4.36 (261221)<span class="version-desc">Pattern playback follows Box and 3nps fingerings</span></div>
+                                <div class="version-entry">3.4.35 (261221)<span class="version-desc">Studio, Room, and Brush drum kits sound more distinct</span></div>
+                                <div class="version-entry">3.4.34 (261221)<span class="version-desc">Drums is renamed Beat</span></div>
+                                <div class="version-entry">3.4.33 (261221)<span class="version-desc">Changes is renamed Chord changes</span></div>
+                                <div class="version-entry">3.4.32 (261221)<span class="version-desc">Pattern generator title; guitar sound sits next to Loop</span></div>
+                                <div class="version-entry">3.4.31 (261221)<span class="version-desc">Guitar sound can also be changed from the Play frame</span></div>
+                                <div class="version-entry">3.4.30 (261221)<span class="version-desc">Guitar sound is fuller, with Acoustic, Nylon, Electric, and Crunch options</span></div>
+                                <div class="version-entry">3.4.29 (261221)<span class="version-desc">Tempo sits between Scales/Chords and the view name</span></div>
+                                <div class="version-entry">3.4.28 (261221)<span class="version-desc">Play, Pattern, and the note list share one frame beside Changes</span></div>
+                                <div class="version-entry">3.4.27 (261221)<span class="version-desc">Relative key button is removed from Changes</span></div>
+                                <div class="version-entry">3.4.26 (261221)<span class="version-desc">Drums frame matches the step grid; steps can be 1 to 16</span></div>
+                                <div class="version-entry">3.4.25 (261221)<span class="version-desc">Major in Major + Modes is labeled Ionian default</span></div>
+                                <div class="version-entry">3.4.24 (261221)<span class="version-desc">More space between Tuning and Map; Key matches Scale height</span></div>
+                                <div class="version-entry">3.4.23 (261221)<span class="version-desc">Map sits next to Tuning; Mark notes stays on the right</span></div>
+                                <div class="version-entry">3.4.22 (261221)<span class="version-desc">Map cycles sharp, flat, degrees, CAGED, and 3nps labels</span></div>
+                                <div class="version-entry">3.4.21 (261221)<span class="version-desc">Handedness moves to Settings and can still be remembered</span></div>
+                                <div class="version-entry">3.4.20 (261221)<span class="version-desc">Compact key wheel sits before the scale menus</span></div>
+                                <div class="version-entry">3.4.19 (261221)<span class="version-desc">Chord timing hint, Symmetrical scales, Key after Custom, Map by Mark notes</span></div>
+                                <div class="version-entry">3.4.18 (261221)<span class="version-desc">Chord progression presets, bar lines, and changes down to one beat</span></div>
+                                <div class="version-entry">3.4.17 (261220)<span class="version-desc">Off sits first on Changes; drum and progression styles cycle on one button</span></div>
+                                <div class="version-entry">3.4.16 (261220)<span class="version-desc">Longer backing chords, Pad/Organ/Strings/Piano/Guitar voices, and a bass part</span></div>
+                                <div class="version-entry">3.4.15 (261220)<span class="version-desc">Shared practice clock, better sounds, drums, one-path playback, chord changes, map labels, and share links</span></div>
                                 <div class="version-entry">3.4.14 (261220)<span class="version-desc">Chord tones and CAGED start off; hidden controls and overlays can be remembered</span></div>
                                 <div class="version-entry">3.4.13 (261220)<span class="version-desc">Click a group title to hide its controls</span></div>
                                 <div class="version-entry">3.4.12 (261220)<span class="version-desc">CAGED shapes on the current scale</span></div>
@@ -71,8 +96,18 @@
                         <span>Chords</span>
                     </button>
                 </div>
+                <div class="practice-cluster tempo-cluster">
+                    <span class="practice-label">Tempo</span>
+                    <div class="button-group tempo-controls">
+                        <button id="decreaseTempo" class="metronome-btn" type="button" aria-label="Decrease tempo">-</button>
+                        <button id="toggleMetronome" class="metronome-btn" type="button" aria-label="Start or stop metronome"><span id="metronomeTempoValue" contenteditable="true" spellcheck="false" aria-label="BPM">120</span> <img src="./public/icons/metronome.svg" alt="" class="button-icon"></button>
+                        <button id="increaseTempo" class="metronome-btn" type="button" aria-label="Increase tempo">+</button>
+                        <button id="meterBtn" class="metronome-btn" type="button" aria-label="Meter" title="Meter">4/4</button>
+                    </div>
+                </div>
                 <input type="text" id="viewTitle" class="view-title-input header-title-input" placeholder="Name view" aria-label="View name">
                 <div class="identity-actions">
+                    <button id="shareViewBtn" class="share-btn" type="button" aria-label="Copy a link to this view">Share</button>
                     <button id="exportBtn" class="export-btn" type="button" aria-label="Export current view to PNG">
                         <img src="./public/icons/document-export.svg" alt="" class="button-icon">
                     </button>
@@ -179,6 +214,13 @@
                                     <option value="custom">Custom</option>
                                 </select>
                             </label>
+                            <label class="settings-field">
+                                <span>Handedness</span>
+                                <select id="settingsHandedness">
+                                    <option value="right">Right-handed</option>
+                                    <option value="left">Left-handed</option>
+                                </select>
+                            </label>
                             <div class="settings-subheader">Remember</div>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistTempo" checked><span>Tempo</span></label>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistCountIn" checked><span>Count-in</span></label>
@@ -188,53 +230,127 @@
                             <label class="settings-check"><input type="checkbox" id="settingsPersistPatternLength" checked><span>Notes per pattern</span></label>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistDegreeJump" checked><span>Degree jump</span></label>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistPermutation" checked><span>Permutation</span></label>
-                            <label class="settings-check"><input type="checkbox" id="settingsPersistLeftHanded" checked><span>Lefties mode</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistLeftHanded" checked><span>Handedness</span></label>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistAlternateTuning" checked><span>Alternate tuning</span></label>
-                            <label class="settings-check"><input type="checkbox" id="settingsPersistNotation" checked><span>Flat/Sharp</span></label>
-                            <label class="settings-check"><input type="checkbox" id="settingsPersistNoteDegreeDisplay" checked><span>N/D</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistMapView" checked><span>Map</span></label>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistCollapsedGroups" checked><span>Control groups</span></label>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistOverlayChord" checked><span>Chord tones</span></label>
                             <label class="settings-check"><input type="checkbox" id="settingsPersistCagedShape" checked><span>CAGED</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistMeter" checked><span>Meter</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistFretRange"><span>Fret range</span></label>
+                            <label class="settings-check"><input type="checkbox" id="settingsPersistMarks"><span>Marked notes</span></label>
                             <div class="settings-subheader">Playback</div>
                             <label class="settings-check"><input type="checkbox" id="settingsExcludeOpenStringsFlash"><span>Exclude open strings from flashing</span></label>
+                            <label class="settings-field">
+                                <span>Guitar sound</span>
+                                <select id="settingsGuitarVoice">
+                                    <option value="acoustic">Acoustic</option>
+                                    <option value="nylon">Nylon</option>
+                                    <option value="electric">Electric</option>
+                                    <option value="crunch">Crunch</option>
+                                </select>
+                            </label>
+                            <label class="settings-field">
+                                <span>Click volume</span>
+                                <input type="range" id="settingsClickVolume" min="0" max="100" value="32">
+                            </label>
+                            <label class="settings-field">
+                                <span>Instrument volume</span>
+                                <input type="range" id="settingsInstrumentVolume" min="0" max="100" value="72">
+                            </label>
+                            <label class="settings-field">
+                                <span>Drums volume</span>
+                                <input type="range" id="settingsDrumsVolume" min="0" max="100" value="55">
+                            </label>
+                            <div class="settings-subheader">Backing</div>
+                            <label class="settings-field">
+                                <span>Backing sound</span>
+                                <select id="settingsBackingVoice">
+                                    <option value="pad">Pad</option>
+                                    <option value="organ">Organ</option>
+                                    <option value="strings">Strings</option>
+                                    <option value="piano">Piano</option>
+                                    <option value="guitar">Guitar</option>
+                                </select>
+                            </label>
+                            <label class="settings-field">
+                                <span>Bass</span>
+                                <select id="settingsBassMode">
+                                    <option value="root">Root</option>
+                                    <option value="pulse">Pulse</option>
+                                    <option value="off">Off</option>
+                                </select>
+                            </label>
+                            <label class="settings-field">
+                                <span>Backing volume</span>
+                                <input type="range" id="settingsBackingVolume" min="0" max="100" value="42">
+                            </label>
+                            <label class="settings-field">
+                                <span>Bass volume</span>
+                                <input type="range" id="settingsBassVolume" min="0" max="100" value="58">
+                            </label>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="practice-row">
-                <div class="practice-cluster">
-                    <span class="practice-label">Tempo</span>
-                    <div class="button-group tempo-controls">
-                        <button id="decreaseTempo" class="metronome-btn" type="button" aria-label="Decrease tempo">-</button>
-                        <button id="toggleMetronome" class="metronome-btn" type="button" aria-label="Start or stop metronome"><span id="metronomeTempoValue" contenteditable="true" spellcheck="false" aria-label="BPM">120</span> <img src="./public/icons/metronome.svg" alt="" class="button-icon"></button>
-                        <button id="increaseTempo" class="metronome-btn" type="button" aria-label="Increase tempo">+</button>
+            <div class="practice-row practice-tools-row">
+                <div class="practice-cluster drums-cluster">
+                    <span class="practice-label">Beat</span>
+                    <div class="drums-panel">
+                        <div class="button-group drums-controls">
+                            <button id="drumsToggle" class="metronome-btn" type="button" aria-pressed="false">Off</button>
+                            <button id="drumPresetBtn" class="metronome-btn" type="button" title="Drum style">Rock</button>
+                            <button id="drumKitBtn" class="metronome-btn" type="button" title="Drum kit">Studio</button>
+                            <button id="drumStepsDec" class="metronome-btn" type="button" aria-label="Fewer drum steps">-</button>
+                            <button id="drumStepsBtn" class="metronome-btn drum-steps-value" type="button" title="Drum steps" aria-label="Drum steps">16</button>
+                            <button id="drumStepsInc" class="metronome-btn" type="button" aria-label="More drum steps">+</button>
+                        </div>
+                        <div id="drumGrid" class="drum-grid" aria-label="Drum pattern"></div>
                     </div>
                 </div>
-                <div class="practice-cluster">
-                    <span class="practice-label">Play</span>
-                    <div class="button-group playback-controls">
-                        <button id="countInToggle" class="metronome-btn" type="button" aria-label="Count-in off" aria-pressed="false">
-                            <img src="./public/icons/count-in.svg" alt="" class="button-icon">
-                        </button>
-                        <button id="playScale" class="metronome-btn" type="button" aria-label="Play current scale">▶</button>
-                        <button id="loopPlayback" class="metronome-btn" type="button" aria-label="Loop playback off" aria-pressed="false">
-                            <img src="./public/icons/loop.svg" alt="" class="button-icon">
-                        </button>
+                <div class="practice-cluster changes-cluster">
+                    <span class="practice-label">Chord changes</span>
+                    <div class="changes-panel">
+                        <div class="button-group changes-controls">
+                            <button id="backingToggle" class="metronome-btn" type="button" aria-pressed="false" title="Backing">Off</button>
+                            <button id="progressionPresetBtn" class="metronome-btn" type="button" title="Progression preset">Preset</button>
+                            <button id="changeRateBtn" class="metronome-btn" type="button" title="Chord length when there are no bar lines">Bar</button>
+                            <button id="backingStyleBtn" class="metronome-btn" type="button" title="Backing style">Chords</button>
+                            <button id="backingVoiceBtn" class="metronome-btn" type="button" title="Backing sound">Pad</button>
+                            <button id="bassBtn" class="metronome-btn" type="button" title="Bass">Bass</button>
+                        </div>
+                        <input id="progressionInput" class="progression-input" type="text" spellcheck="false" placeholder="C G | Am - | F:2    | bar,  - hold,  :2 beats" aria-label="Chord progression" title="Spaces separate chords. | starts a new bar. - holds the last chord. :2 lasts 2 beats.">
+                        <p class="progression-hint">| starts a bar &nbsp;&nbsp; - holds the chord &nbsp;&nbsp; :2 lasts 2 beats</p>
+                        <div id="progressionDisplay" class="progression-display" aria-live="polite">No changes</div>
                     </div>
                 </div>
-                <div class="practice-cluster pattern-cluster">
-                    <span class="practice-label">Pattern</span>
-                    <div class="pattern-output">
-                        <div class="button-group playback-controls pattern-controls">
-                            <button id="notesPerBeat" class="metronome-btn" type="button" aria-label="Notes per beat" title="Notes per beat">1/4</button>
-                            <button id="octaveRange" class="metronome-btn" type="button" aria-label="Octave range" title="Octave range">1 Oct</button>
-                            <button id="directionBtn" class="metronome-btn" type="button" aria-label="Playback direction" title="Playback direction">Up</button>
-                            <button id="patternBtn" class="metronome-btn" type="button" aria-label="Number of notes in pattern" title="Number of notes in pattern">1</button>
-                            <button id="intervalBtn" class="metronome-btn" type="button" aria-label="Degree jump between patterns" title="Degree jump between patterns">1st</button>
-                            <button id="permLeft" class="metronome-btn" type="button" aria-label="Previous permutation">&#9664;</button>
-                            <button id="permDisplay" class="metronome-btn" type="button" aria-label="Permutation">1234</button>
-                            <button id="permRight" class="metronome-btn" type="button" aria-label="Next permutation">&#9654;</button>
+                <div class="practice-cluster player-cluster">
+                    <span class="practice-label">Pattern generator</span>
+                    <div class="player-panel">
+                        <div class="button-group playback-controls">
+                            <button id="countInToggle" class="metronome-btn" type="button" aria-label="Count-in off" aria-pressed="false">
+                                <img src="./public/icons/count-in.svg" alt="" class="button-icon">
+                            </button>
+                            <button id="stepPrevBtn" class="metronome-btn" type="button" aria-label="Previous path note">&#9664;</button>
+                            <button id="playScale" class="metronome-btn" type="button" aria-label="Play current scale">▶</button>
+                            <button id="stepNextBtn" class="metronome-btn" type="button" aria-label="Next path note">&#9654;</button>
+                            <button id="loopPlayback" class="metronome-btn" type="button" aria-label="Loop playback off" aria-pressed="false">
+                                <img src="./public/icons/loop.svg" alt="" class="button-icon">
+                            </button>
+                            <button id="guitarVoicePlayBtn" class="metronome-btn guitar-voice-btn" type="button" title="Guitar sound">Acoustic</button>
+                        </div>
+                        <div class="player-block">
+                            <div class="button-group playback-controls pattern-controls">
+                                <button id="notesPerBeat" class="metronome-btn" type="button" aria-label="Notes per beat" title="Notes per beat">1/4</button>
+                                <button id="octaveRange" class="metronome-btn" type="button" aria-label="Octave range" title="Octave range">1 Oct</button>
+                                <button id="directionBtn" class="metronome-btn" type="button" aria-label="Playback direction" title="Playback direction">Up</button>
+                                <button id="patternBtn" class="metronome-btn" type="button" aria-label="Number of notes in pattern" title="Number of notes in pattern">1</button>
+                                <button id="intervalBtn" class="metronome-btn" type="button" aria-label="Degree jump between patterns" title="Degree jump between patterns">1st</button>
+                                <button id="permLeft" class="metronome-btn" type="button" aria-label="Previous permutation">&#9664;</button>
+                                <button id="permDisplay" class="metronome-btn" type="button" aria-label="Permutation">1234</button>
+                                <button id="permRight" class="metronome-btn" type="button" aria-label="Next permutation">&#9654;</button>
+                            </div>
                         </div>
                         <div id="noteSequenceDisplay" class="note-sequence-display" aria-live="polite">Sequence preview appears here</div>
                     </div>
@@ -244,13 +360,40 @@
 
         <div class="controls">
             <div class="scale-selector mode-content active" data-mode="scale">
+                <div class="scale-key-row">
+                <div class="practice-cluster key-cluster">
+                    <span class="practice-label">Key</span>
+                    <div class="key-wheel">
+                        <button class="key-wheel-step" type="button" data-dir="-1" aria-label="Previous key">&#9664;</button>
+                        <div class="key-wheel-face" tabindex="0" role="listbox" aria-label="Key" title="Scroll, drag, or use the arrows. Click the key to jump.">
+                            <button class="key-wheel-side" type="button" data-offset="-1" tabindex="-1">B</button>
+                            <button class="key-wheel-current" type="button" aria-haspopup="true" aria-expanded="false">C</button>
+                            <button class="key-wheel-side" type="button" data-offset="1" tabindex="-1">C#</button>
+                        </div>
+                        <button class="key-wheel-step" type="button" data-dir="1" aria-label="Next key">&#9654;</button>
+                        <div class="key-selector key-wheel-menu" hidden>
+                            <button class="key-btn" data-key="C" type="button">C</button>
+                            <button class="key-btn" data-key="C#" type="button">C#</button>
+                            <button class="key-btn" data-key="D" type="button">D</button>
+                            <button class="key-btn" data-key="D#" type="button">D#</button>
+                            <button class="key-btn" data-key="E" type="button">E</button>
+                            <button class="key-btn" data-key="F" type="button">F</button>
+                            <button class="key-btn" data-key="F#" type="button">F#</button>
+                            <button class="key-btn" data-key="G" type="button">G</button>
+                            <button class="key-btn" data-key="G#" type="button">G#</button>
+                            <button class="key-btn" data-key="A" type="button">A</button>
+                            <button class="key-btn" data-key="A#" type="button">A#</button>
+                            <button class="key-btn" data-key="B" type="button">B</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="practice-cluster">
                     <span class="practice-label">Scale</span>
                     <div class="scale-row">
                     <div class="major-modes-dropdown">
                         <button class="scale-btn dropdown-toggle" data-scale="major" type="button">Major + Modes</button>
                         <div class="dropdown-content">
-                            <button class="scale-btn" data-scale="major" type="button">Major (default)</button>
+                            <button class="scale-btn" data-scale="major" type="button">Major (Ionian - default)</button>
                             <button class="scale-btn" data-scale="dorian" type="button">Dorian</button>
                             <button class="scale-btn" data-scale="phrygian" type="button">Phrygian</button>
                             <button class="scale-btn" data-scale="lydian" type="button">Lydian</button>
@@ -291,9 +434,14 @@
                             <button class="scale-btn" data-scale="major-pentatonic" type="button">Maj. Pentatonic</button>
                         </div>
                     </div>
-                    <button class="scale-btn" data-scale="whole-tone" type="button">Whole Tone</button>
-                    <button class="scale-btn" data-scale="diminished" type="button">Diminished</button>
-                    <button class="scale-btn" data-scale="augmented" type="button">Augmented</button>
+                    <div class="symmetrical-dropdown">
+                        <button class="scale-btn dropdown-btn" type="button">Symmetrical</button>
+                        <div class="dropdown-content">
+                            <button class="scale-btn" data-scale="whole-tone" type="button">Whole Tone</button>
+                            <button class="scale-btn" data-scale="diminished" type="button">Diminished</button>
+                            <button class="scale-btn" data-scale="augmented" type="button">Augmented</button>
+                        </div>
+                    </div>
                     <div class="special-scales-dropdown">
                         <button class="scale-btn dropdown-btn" type="button">Exotic</button>
                         <div class="dropdown-content">
@@ -314,6 +462,7 @@
                     </div>
                     <button class="scale-btn" data-scale="custom" type="button">Custom</button>
                     </div>
+                </div>
                 </div>
                 <div class="scale-overlay-row">
                 <div class="practice-cluster overlay-chord">
@@ -394,6 +543,11 @@
                     <button class="interval-btn" data-interval="10" type="button">m7/A6</button>
                     <button class="interval-btn" data-interval="11" type="button">M7/d8</button>
                     </div>
+                    <div class="custom-scale-save">
+                        <input id="customScaleName" class="custom-scale-name" type="text" maxlength="32" placeholder="Name this scale" aria-label="Custom scale name">
+                        <button id="saveCustomScaleBtn" class="metronome-btn" type="button">Save</button>
+                        <div id="savedCustomScales" class="saved-custom-scales"></div>
+                    </div>
                 </div>
             </div>
 
@@ -442,6 +596,32 @@
                     <button class="string-toggle-btn all-strings-btn" data-string="all" type="button">All</button>
                     </div>
                 </div>
+                <div class="practice-cluster key-cluster">
+                    <span class="practice-label">Key</span>
+                    <div class="key-wheel">
+                        <button class="key-wheel-step" type="button" data-dir="-1" aria-label="Previous key">&#9664;</button>
+                        <div class="key-wheel-face" tabindex="0" role="listbox" aria-label="Key" title="Scroll, drag, or use the arrows. Click the key to jump.">
+                            <button class="key-wheel-side" type="button" data-offset="-1" tabindex="-1">B</button>
+                            <button class="key-wheel-current" type="button" aria-haspopup="true" aria-expanded="false">C</button>
+                            <button class="key-wheel-side" type="button" data-offset="1" tabindex="-1">C#</button>
+                        </div>
+                        <button class="key-wheel-step" type="button" data-dir="1" aria-label="Next key">&#9654;</button>
+                        <div class="key-selector key-wheel-menu" hidden>
+                            <button class="key-btn" data-key="C" type="button">C</button>
+                            <button class="key-btn" data-key="C#" type="button">C#</button>
+                            <button class="key-btn" data-key="D" type="button">D</button>
+                            <button class="key-btn" data-key="D#" type="button">D#</button>
+                            <button class="key-btn" data-key="E" type="button">E</button>
+                            <button class="key-btn" data-key="F" type="button">F</button>
+                            <button class="key-btn" data-key="F#" type="button">F#</button>
+                            <button class="key-btn" data-key="G" type="button">G</button>
+                            <button class="key-btn" data-key="G#" type="button">G#</button>
+                            <button class="key-btn" data-key="A" type="button">A</button>
+                            <button class="key-btn" data-key="A#" type="button">A#</button>
+                            <button class="key-btn" data-key="B" type="button">B</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -449,7 +629,10 @@
             <div class="tuning-controls">
                 <div class="practice-cluster instrument-cluster">
                     <span class="practice-label">Instrument</span>
-                    <button id="instrumentBtn" class="instrument-btn" type="button">Guitar</button>
+                    <div class="instrument-controls">
+                        <button id="instrumentBtn" class="instrument-btn" type="button">Guitar</button>
+                        <button id="guitarVoiceBtn" class="metronome-btn guitar-voice-btn" type="button" title="Guitar sound">Acoustic</button>
+                    </div>
                     <div id="instrumentOptions" class="instrument-options">
                         <div class="instrument-submenu six-string-submenu">
                             <button class="instrument-option instrument-submenu-toggle" type="button">Guitar (6 string tunings)</button>
@@ -509,21 +692,19 @@
                     </div>
                 </div>
                 <div class="practice-cluster">
-                    <span class="practice-label">Handedness</span>
-                    <button id="handednessToggle" class="handedness-btn" data-tooltip="handedness" type="button">Lefties</button>
-                </div>
-                <div class="practice-cluster">
                     <span class="practice-label">Tuning</span>
                     <div class="global-tuning-controls">
                         <button id="tuneDownBtn" class="tune-btn" type="button" aria-label="Tune down">-</button>
                         <button id="tuneUpBtn" class="tune-btn" type="button" aria-label="Tune up">+</button>
                     </div>
                 </div>
-                <div class="practice-cluster">
-                    <span class="practice-label">Notation</span>
-                    <div class="notation-controls">
-                        <button id="notationToggle" class="notation-btn" data-tooltip="sharp-flat" type="button">♯/♭</button>
-                        <button id="degreeToggle" class="notation-btn" data-tooltip="notes-degrees" type="button">N/D</button>
+                <div class="practice-cluster map-cluster">
+                    <span class="practice-label">Map</span>
+                    <div class="button-group map-controls">
+                        <button id="mapViewBtn" class="metronome-btn map-view-btn" type="button" title="Note labels" aria-label="Note labels">♯</button>
+                        <button id="boxToggle" class="metronome-btn" type="button" aria-pressed="false">Box</button>
+                        <button id="boxPrevBtn" class="metronome-btn" type="button" aria-label="Previous box">&#9664;</button>
+                        <button id="boxNextBtn" class="metronome-btn" type="button" aria-label="Next box">&#9654;</button>
                     </div>
                 </div>
                 <div class="tuning-end">
@@ -544,23 +725,6 @@
                             <button id="playSelectedNotesBtn" class="metronome-btn" type="button" aria-label="Play user-selected notes">▶</button>
                         </div>
                     </div>
-                    <div class="practice-cluster">
-                        <span class="practice-label">Key</span>
-                        <div class="key-selector" role="group" aria-label="Key">
-                            <button class="key-btn" data-key="C" type="button">C</button>
-                            <button class="key-btn" data-key="C#" type="button">C#</button>
-                            <button class="key-btn" data-key="D" type="button">D</button>
-                            <button class="key-btn" data-key="D#" type="button">D#</button>
-                            <button class="key-btn" data-key="E" type="button">E</button>
-                            <button class="key-btn" data-key="F" type="button">F</button>
-                            <button class="key-btn" data-key="F#" type="button">F#</button>
-                            <button class="key-btn" data-key="G" type="button">G</button>
-                            <button class="key-btn" data-key="G#" type="button">G#</button>
-                            <button class="key-btn" data-key="A" type="button">A</button>
-                            <button class="key-btn" data-key="A#" type="button">A#</button>
-                            <button class="key-btn" data-key="B" type="button">B</button>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -568,6 +732,7 @@
         </div>
     </div>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-    <script src="./public/app.js?v=design15"></script>
+    <script src="./public/app.js?v=design44"></script>
+    <script src="./public/practice.js?v=design44"></script>
 </body>
 </html>

@@ -26,7 +26,6 @@ class FretboardVisualizer {
         this.selectedColor = '#006400'; // Default color for selected notes
         this.noteColors = new Map(); // Store colors for individual notes
         this.isLeftHanded = false;
-        this.handednessToggle = document.getElementById('handednessToggle');
         
         // Add notes per beat property
         this.notesPerBeat = 1;
@@ -574,6 +573,9 @@ class FretboardVisualizer {
         // Setup scale player controls
         this.setupScalePlayer();
         this.setupSettingsControls();
+        if (typeof this.setupPracticeFeatures === 'function') {
+            this.setupPracticeFeatures();
+        }
         this.applyRememberedPlaybackSettings();
         this.applyDefaultScaleOnLoad();
         this.applyRememberedOverlaySettings();
@@ -600,9 +602,13 @@ class FretboardVisualizer {
                 alternateTuning: true,
                 notation: true,
                 noteDegreeDisplay: true,
+                mapView: true,
                 collapsedGroups: true,
                 overlayChord: true,
-                cagedShape: true
+                cagedShape: true,
+                meter: true,
+                fretRange: false,
+                marks: false
             },
             rememberedPlayback: {
                 tempo: 120,
@@ -617,9 +623,23 @@ class FretboardVisualizer {
                 alternateTuning: null,
                 notation: true,
                 noteDegreeDisplay: false,
+                mapView: null,
                 overlayChord: { chord: null, root: null },
-                cagedShape: null
+                cagedShape: null,
+                meter: '4/4',
+                fretRange: { start: 0, end: 24 },
+                marks: []
             },
+            volumes: {
+                click: 0.32,
+                instrument: 0.72,
+                drums: 0.55,
+                backing: 0.42,
+                bass: 0.58
+            },
+            backingVoice: 'pad',
+            bassMode: 'root',
+            guitarVoice: 'acoustic',
             collapsedGroups: []
         };
     }
@@ -670,16 +690,13 @@ class FretboardVisualizer {
             this.currentScale = 'major';
         }
 
-        const keyButtons = document.querySelectorAll('.key-btn');
-        keyButtons.forEach((btn) => btn.classList.remove('active'));
-        const targetKeyButton = document.querySelector(`.key-btn[data-key="${this.rootNote}"]`);
-        if (targetKeyButton) targetKeyButton.classList.add('active');
+        this.setActiveKeyButtons(this.rootNote);
 
         document.querySelectorAll('.scale-selector .scale-btn').forEach((btn) => btn.classList.remove('active'));
         const targetScaleButton = document.querySelector(`.scale-selector .scale-btn[data-scale="${this.currentScale}"]`);
         if (targetScaleButton) {
             targetScaleButton.classList.add('active');
-            const dropdown = targetScaleButton.closest('.major-modes-dropdown, .melodic-minor-dropdown, .harmonic-minor-dropdown, .pentatonic-dropdown, .special-scales-dropdown');
+            const dropdown = targetScaleButton.closest('.major-modes-dropdown, .melodic-minor-dropdown, .harmonic-minor-dropdown, .pentatonic-dropdown, .symmetrical-dropdown, .special-scales-dropdown');
             if (dropdown) {
                 const toggle = dropdown.querySelector('.dropdown-toggle, .dropdown-btn');
                 if (toggle) toggle.classList.add('active');
@@ -698,6 +715,7 @@ class FretboardVisualizer {
         const defaultInstrumentSelect = document.getElementById('settingsDefaultInstrument');
         const defaultRootSelect = document.getElementById('settingsDefaultRoot');
         const defaultScaleSelect = document.getElementById('settingsDefaultScale');
+        const handednessSelect = document.getElementById('settingsHandedness');
         const excludeOpenStringsFlashCheckbox = document.getElementById('settingsExcludeOpenStringsFlash');
         const persistenceCheckboxMap = {
             tempo: document.getElementById('settingsPersistTempo'),
@@ -710,8 +728,7 @@ class FretboardVisualizer {
             permutation: document.getElementById('settingsPersistPermutation'),
             leftHanded: document.getElementById('settingsPersistLeftHanded'),
             alternateTuning: document.getElementById('settingsPersistAlternateTuning'),
-            notation: document.getElementById('settingsPersistNotation'),
-            noteDegreeDisplay: document.getElementById('settingsPersistNoteDegreeDisplay'),
+            mapView: document.getElementById('settingsPersistMapView'),
             collapsedGroups: document.getElementById('settingsPersistCollapsedGroups'),
             overlayChord: document.getElementById('settingsPersistOverlayChord'),
             cagedShape: document.getElementById('settingsPersistCagedShape')
@@ -721,6 +738,7 @@ class FretboardVisualizer {
         defaultInstrumentSelect.value = this.settings.defaultInstrument;
         defaultRootSelect.value = this.settings.defaultRootNote;
         defaultScaleSelect.value = this.settings.defaultScale;
+        this.syncHandednessControl();
         if (excludeOpenStringsFlashCheckbox) {
             excludeOpenStringsFlashCheckbox.checked = !!this.settings.excludeOpenStringsFromFlashing;
         }
@@ -764,6 +782,12 @@ class FretboardVisualizer {
             this.applyDefaultScaleOnLoad();
             this.saveSettings();
         });
+
+        if (handednessSelect) {
+            handednessSelect.addEventListener('change', () => {
+                this.setLeftHanded(handednessSelect.value === 'left');
+            });
+        }
 
         if (excludeOpenStringsFlashCheckbox) {
             excludeOpenStringsFlashCheckbox.addEventListener('change', () => {
@@ -819,6 +843,7 @@ class FretboardVisualizer {
             },
             notation: this.useSharps,
             noteDegreeDisplay: this.showDegrees,
+            mapView: typeof this.getCircleMapView === 'function' ? this.getCircleMapView() : (this.showDegrees ? 'degrees' : (this.useSharps ? 'sharps' : 'flats')),
             overlayChord: {
                 chord: this.overlayChord,
                 root: this.overlayChordRoot
@@ -878,10 +903,7 @@ class FretboardVisualizer {
         }
 
         const rememberedLeftHanded = this.getRememberedPlaybackValue('leftHanded', this.isLeftHanded);
-        this.isLeftHanded = !!rememberedLeftHanded;
-        const handednessToggle = document.getElementById('handednessToggle');
-        if (handednessToggle) handednessToggle.textContent = this.isLeftHanded ? 'Righties' : 'Lefties';
-        if (this.fretboard) this.fretboard.classList.toggle('left-handed', this.isLeftHanded);
+        this.setLeftHanded(!!rememberedLeftHanded, false);
 
         const rememberedNotation = this.getRememberedPlaybackValue('notation', this.useSharps);
         this.useSharps = !!rememberedNotation;
@@ -948,7 +970,7 @@ class FretboardVisualizer {
     }
 
     persistPlaybackSettingsIfEnabled() {
-        const keys = ['tempo', 'countIn', 'loop', 'notesPerBeat', 'direction', 'patternLength', 'degreeJump', 'permutation', 'leftHanded', 'alternateTuning', 'notation', 'noteDegreeDisplay', 'overlayChord', 'cagedShape'];
+        const keys = ['tempo', 'countIn', 'loop', 'notesPerBeat', 'direction', 'patternLength', 'degreeJump', 'permutation', 'leftHanded', 'alternateTuning', 'notation', 'noteDegreeDisplay', 'mapView', 'overlayChord', 'cagedShape'];
         keys.forEach((key) => {
             if (!this.settings?.playbackMemory?.[key]) return;
             this.rememberPlaybackParameter(key, this.getCurrentPlaybackSettingValue(key));
@@ -958,6 +980,18 @@ class FretboardVisualizer {
     persistPlaybackParameter(parameter) {
         if (!this.settings?.playbackMemory?.[parameter]) return;
         this.rememberPlaybackParameter(parameter, this.getCurrentPlaybackSettingValue(parameter));
+    }
+
+    syncHandednessControl() {
+        const handednessSelect = document.getElementById('settingsHandedness');
+        if (handednessSelect) handednessSelect.value = this.isLeftHanded ? 'left' : 'right';
+        if (this.fretboard) this.fretboard.classList.toggle('left-handed', this.isLeftHanded);
+    }
+
+    setLeftHanded(leftHanded, persist = true) {
+        this.isLeftHanded = !!leftHanded;
+        this.syncHandednessControl();
+        if (persist) this.persistPlaybackParameter('leftHanded');
     }
 
     isFretVisible(position) {
@@ -1694,31 +1728,14 @@ class FretboardVisualizer {
     setupScaleControls() {
         // Key selector
         const keyButtons = document.querySelectorAll('.key-btn');
-        // Set C button as active by default
-        const cButton = document.querySelector('.key-btn[data-key="C"]');
-        if (cButton) {
-            cButton.classList.add('active');
-        }
+        this.setActiveKeyButtons('C');
         keyButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Remove active class from all key buttons
-                keyButtons.forEach(b => b.classList.remove('active'));
-                // Add active class to clicked button
-                btn.classList.add('active');
-                const keyIndex = this.noteNameToSemitone(btn.dataset.key);
-                this.rootNote = keyIndex === -1 ? btn.dataset.key : this.notes[keyIndex];
-                this.updateNotationBasedOnKey();
-                // Use appropriate update method based on current mode
-                if (this.currentMode === 'chord') {
-                    this.updateChordDisplay();
-                } else {
-                    this.updateScaleDisplay();
-                }
-                // Update view title
-                this.updateViewTitle();
-                this.refreshSequencePreview();
+                this.applyKeySelection(btn.dataset.key);
+                this.closeKeyMenus();
             });
         });
+        this.setupKeyWheels();
 
         // Scale/Arpeggio selector
         const scaleButtons = document.querySelectorAll('.scale-btn, .arpeggio-btn');
@@ -1733,6 +1750,9 @@ class FretboardVisualizer {
                 currentModeButtons.forEach(b => b.classList.remove('active'));
                 // Add active class to clicked button
                 btn.classList.add('active');
+                const dropdown = btn.closest('.major-modes-dropdown, .melodic-minor-dropdown, .harmonic-minor-dropdown, .pentatonic-dropdown, .symmetrical-dropdown, .special-scales-dropdown');
+                const toggle = dropdown?.querySelector('.dropdown-toggle, .dropdown-btn');
+                if (toggle) toggle.classList.add('active');
                 this.currentScale = selectedScale;
 
                 // Show/hide custom intervals row
@@ -1988,13 +2008,13 @@ class FretboardVisualizer {
                 this.rootNote = this.notes[rootIndex];
                 
                 // Update display based on mode
+                this.updateKeyButtons();
                 if (this.currentMode === 'chord') {
                     // In chord mode, only update the display text without recalculating positions
                     this.updateFretboardDisplayText();
                 } else {
                     // For other modes, perform full update
-                this.updateKeyButtons();
-                this.updateFretboardDisplay();
+                    this.updateFretboardDisplay();
                 }
                 this.refreshSequencePreview();
                 this.persistPlaybackParameter('notation');
@@ -2076,24 +2096,7 @@ class FretboardVisualizer {
             });
         }
 
-        // Add handedness toggle listener
-        const handednessToggle = document.getElementById('handednessToggle');
-        if (handednessToggle) {
-            // Remove any existing listeners by cloning and replacing the button
-            const newHandednessToggle = handednessToggle.cloneNode(true);
-            handednessToggle.parentNode.replaceChild(newHandednessToggle, handednessToggle);
-            
-            // Initialize from current in-memory/app settings state.
-            newHandednessToggle.textContent = this.isLeftHanded ? 'Righties' : 'Lefties';
-            this.fretboard.classList.toggle('left-handed', this.isLeftHanded);
-            
-            newHandednessToggle.addEventListener('click', () => {
-                this.isLeftHanded = !this.isLeftHanded;
-                newHandednessToggle.textContent = this.isLeftHanded ? 'Righties' : 'Lefties';
-                this.fretboard.classList.toggle('left-handed', this.isLeftHanded);
-                this.persistPlaybackParameter('leftHanded');
-            });
-        }
+        this.syncHandednessControl();
 
         // Direction button setup and click handler
         const directionBtn = document.getElementById('directionBtn');
@@ -2276,6 +2279,174 @@ class FretboardVisualizer {
         this.updatePermutationControls();
     }
 
+    applyKeySelection(keyName) {
+        this.setActiveKeyButtons(keyName);
+        const keyIndex = this.noteNameToSemitone(keyName);
+        this.rootNote = keyIndex === -1 ? keyName : this.notes[keyIndex];
+        this.updateNotationBasedOnKey();
+        if (this.currentMode === 'chord') {
+            this.updateChordDisplay();
+        } else {
+            this.updateScaleDisplay();
+        }
+        this.updateViewTitle();
+        this.refreshSequencePreview();
+    }
+
+    selectKeyBySemitone(index) {
+        const key = this.notesSharp[((index % 12) + 12) % 12];
+        const button = document.querySelector(`.key-btn[data-key="${key}"]`);
+        if (button) button.click();
+        else this.applyKeySelection(key);
+    }
+
+    stepKey(delta) {
+        const current = this.noteNameToSemitone(this.rootNote);
+        if (current < 0) return;
+        this.selectKeyBySemitone(current + delta);
+    }
+
+    closeKeyMenus() {
+        document.querySelectorAll('.key-wheel.open').forEach((wheel) => {
+            wheel.classList.remove('open');
+            const menu = wheel.querySelector('.key-wheel-menu');
+            const current = wheel.querySelector('.key-wheel-current');
+            if (menu) menu.hidden = true;
+            if (current) current.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    syncKeyWheels() {
+        const rootIndex = this.noteNameToSemitone(this.rootNote);
+        const safeIndex = rootIndex === -1 ? 0 : rootIndex;
+        const prev = this.notes[(safeIndex + 11) % 12];
+        const current = this.notes[safeIndex];
+        const next = this.notes[(safeIndex + 1) % 12];
+        document.querySelectorAll('.key-wheel').forEach((wheel) => {
+            const prevSide = wheel.querySelector('.key-wheel-side[data-offset="-1"]');
+            const nextSide = wheel.querySelector('.key-wheel-side[data-offset="1"]');
+            const currentBtn = wheel.querySelector('.key-wheel-current');
+            if (prevSide) {
+                prevSide.textContent = prev;
+                prevSide.setAttribute('aria-label', `Key ${prev}`);
+            }
+            if (nextSide) {
+                nextSide.textContent = next;
+                nextSide.setAttribute('aria-label', `Key ${next}`);
+            }
+            if (currentBtn) {
+                currentBtn.textContent = current;
+                currentBtn.setAttribute('aria-label', `Current key ${current}. Open key list`);
+            }
+        });
+    }
+
+    setupKeyWheels() {
+        document.querySelectorAll('.key-wheel').forEach((wheel) => {
+            const face = wheel.querySelector('.key-wheel-face');
+            const current = wheel.querySelector('.key-wheel-current');
+            const menu = wheel.querySelector('.key-wheel-menu');
+            if (!face || !current || !menu) return;
+
+            wheel.querySelectorAll('.key-wheel-step').forEach((button) => {
+                button.addEventListener('click', () => this.stepKey(Number(button.dataset.dir) || 0));
+            });
+            wheel.querySelectorAll('.key-wheel-side').forEach((button) => {
+                button.addEventListener('click', () => this.stepKey(Number(button.dataset.offset) || 0));
+            });
+            current.addEventListener('click', () => {
+                if (face.dataset.suppressClick === 'true') return;
+                const willOpen = !wheel.classList.contains('open');
+                this.closeKeyMenus();
+                if (!willOpen) return;
+                wheel.classList.add('open');
+                menu.hidden = false;
+                current.setAttribute('aria-expanded', 'true');
+            });
+
+            let lastWheelStep = 0;
+            face.addEventListener('wheel', (event) => {
+                event.preventDefault();
+                const now = Date.now();
+                if (now - lastWheelStep < 90) return;
+                const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+                if (!delta) return;
+                lastWheelStep = now;
+                this.stepKey(delta > 0 ? 1 : -1);
+            }, { passive: false });
+
+            let dragStartX = null;
+            let dragged = false;
+            face.addEventListener('pointerdown', (event) => {
+                if (event.button != null && event.button !== 0) return;
+                dragStartX = event.clientX;
+                dragged = false;
+            });
+            face.addEventListener('pointermove', (event) => {
+                if (dragStartX == null) return;
+                const dx = event.clientX - dragStartX;
+                if (Math.abs(dx) < 20) return;
+                if (!dragged) {
+                    dragged = true;
+                    face.setPointerCapture?.(event.pointerId);
+                }
+                this.stepKey(dx < 0 ? 1 : -1);
+                dragStartX = event.clientX;
+            });
+            const endDrag = () => {
+                if (dragged) {
+                    face.dataset.suppressClick = 'true';
+                    window.setTimeout(() => {
+                        delete face.dataset.suppressClick;
+                    }, 0);
+                }
+                dragStartX = null;
+                dragged = false;
+            };
+            face.addEventListener('pointerup', endDrag);
+            face.addEventListener('pointercancel', endDrag);
+
+            face.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    this.stepKey(-1);
+                } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    this.stepKey(1);
+                } else if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    current.click();
+                } else if (event.key === 'Escape') {
+                    this.closeKeyMenus();
+                }
+            });
+        });
+
+        if (!this.keyMenuBound) {
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.key-wheel')) this.closeKeyMenus();
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') this.closeKeyMenus();
+            });
+            this.keyMenuBound = true;
+        }
+
+        this.syncKeyWheels();
+    }
+
+    setActiveKeyButtons(rootNote) {
+        const rootIndex = this.noteNameToSemitone(rootNote);
+        document.querySelectorAll('.key-btn').forEach((button) => {
+            const buttonIndex = this.noteNameToSemitone(button.dataset.key);
+            const isActive = rootIndex === -1
+                ? button.dataset.key === rootNote
+                : buttonIndex === rootIndex;
+            button.classList.toggle('active', isActive);
+        });
+        this.syncKeyWheels();
+    }
+
     updateKeyButtons() {
         const keyButtons = document.querySelectorAll('.key-btn');
         keyButtons.forEach(button => {
@@ -2285,6 +2456,7 @@ class FretboardVisualizer {
                 button.textContent = this.notes[noteIndex];
             }
         });
+        this.syncKeyWheels();
         this.updateOverlayRootOptions();
     }
 
@@ -2340,15 +2512,7 @@ class FretboardVisualizer {
         
         // If in scale or chord mode, reactivate only the C button
         if (this.currentMode === 'scale' || this.currentMode === 'chord') {
-            // First remove active class from all key buttons
-            const keyButtons = document.querySelectorAll('.key-btn');
-            keyButtons.forEach(b => b.classList.remove('active'));
-            
-            // Then add active class only to the C button
-            const cButton = document.querySelector('.key-btn[data-key="C"]');
-            if (cButton) {
-                cButton.classList.add('active');
-            }
+            this.setActiveKeyButtons('C');
             this.rootNote = 'C';  // Reset root note to C
             
             // Update view title after resetting to C
@@ -2497,7 +2661,7 @@ class FretboardVisualizer {
     }
 
     setupDropdownMenus() {
-        const dropdowns = document.querySelectorAll('.major-modes-dropdown, .melodic-minor-dropdown, .harmonic-minor-dropdown, .pentatonic-dropdown, .special-scales-dropdown, .special-chords-dropdown, .overlay-chords-dropdown');
+        const dropdowns = document.querySelectorAll('.major-modes-dropdown, .melodic-minor-dropdown, .harmonic-minor-dropdown, .pentatonic-dropdown, .symmetrical-dropdown, .special-scales-dropdown, .special-chords-dropdown, .overlay-chords-dropdown');
         dropdowns.forEach((dropdown) => {
             const toggle = dropdown.querySelector('.dropdown-toggle, .dropdown-btn');
             if (!toggle) return;
@@ -3226,7 +3390,7 @@ class FretboardVisualizer {
                 `.scale-selector .scale-btn[data-scale="${this.currentScale}"]:not(.dropdown-toggle):not(.dropdown-btn)`
             );
             if (selectedScaleBtn) {
-                const scaleLabel = selectedScaleBtn.textContent.trim().replace(/\s*\(default\)\s*$/i, '');
+                const scaleLabel = selectedScaleBtn.textContent.trim().replace(/\s*\((?:Ionian\s*-\s*)?default\)\s*$/i, '');
                 title += ' ' + scaleLabel;
             } else {
                 title += ' Scale';
@@ -3274,7 +3438,18 @@ class FretboardVisualizer {
 
     getCollapsedGroups() {
         if (!this.settings?.playbackMemory?.collapsedGroups) return [];
-        return Array.isArray(this.settings?.collapsedGroups) ? this.settings.collapsedGroups : [];
+        const groups = Array.isArray(this.settings?.collapsedGroups) ? this.settings.collapsedGroups : [];
+        let next = groups;
+        if ((next.includes('pattern') || next.includes('play')) && !next.includes('pattern-generator')) {
+            next = [...next, 'pattern-generator'];
+        }
+        if (next.includes('changes') && !next.includes('chord-changes')) {
+            next = [...next, 'chord-changes'];
+        }
+        if (next.includes('drums') && !next.includes('beat')) {
+            next = [...next, 'beat'];
+        }
+        return next;
     }
 
     saveCollapsedGroups() {
@@ -3328,6 +3503,7 @@ class FretboardVisualizer {
     toggleControlGroup(cluster) {
         const collapsed = !cluster.classList.contains('collapsed');
         cluster.classList.toggle('collapsed', collapsed);
+        this.closeKeyMenus();
         const button = cluster.querySelector(':scope > .practice-label');
         if (button) button.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
         this.saveCollapsedGroups();
@@ -3353,23 +3529,20 @@ class FretboardVisualizer {
             return this.metronome?.isPlaying ? `${tempo} · on` : tempo;
         }
 
-        if (groupId === 'play') {
+        if (groupId === 'play' || groupId === 'pattern' || groupId === 'pattern-generator') {
             const parts = [];
             if (this.scalePlayer?.isPlaying) parts.push('Playing');
             if (this.scalePlayer?.countInEnabled) parts.push('Count-in');
             if (this.scalePlayer?.loopEnabled) parts.push('Loop');
-            return parts.join(' · ') || 'Ready';
-        }
-
-        if (groupId === 'pattern') {
-            return [
+            parts.push(
                 textOf('#notesPerBeat'),
                 textOf('#octaveRange'),
                 textOf('#directionBtn'),
                 textOf('#patternBtn'),
                 textOf('#intervalBtn'),
                 textOf('#permDisplay')
-            ].filter(Boolean).join(' · ');
+            );
+            return parts.filter(Boolean).join(' · ') || 'Ready';
         }
 
         if (groupId === 'scale') {
@@ -3377,7 +3550,7 @@ class FretboardVisualizer {
                 `.scale-selector .scale-btn[data-scale="${this.currentScale}"]:not(.dropdown-toggle):not(.dropdown-btn)`
             );
             return selectedScaleBtn
-                ? selectedScaleBtn.textContent.trim().replace(/\s*\(default\)\s*$/i, '')
+                ? selectedScaleBtn.textContent.trim().replace(/\s*\((?:Ionian\s*-\s*)?default\)\s*$/i, '')
                 : 'Scale';
         }
 
@@ -3420,17 +3593,15 @@ class FretboardVisualizer {
             return textOf('#instrumentBtn') || 'Guitar';
         }
 
-        if (groupId === 'handedness') {
-            return this.isLeftHanded ? 'Left-handed' : 'Right-handed';
-        }
-
         if (groupId === 'tuning') {
             if (!this.tuningOffset) return 'Standard';
             return `${this.tuningOffset > 0 ? '+' : ''}${this.tuningOffset}`;
         }
 
         if (groupId === 'notation') {
-            return `${this.useSharps ? '♯' : '♭'} · ${this.showDegrees ? 'Degrees' : 'Notes'}`;
+            return typeof this.getCircleMapViewLabel === 'function'
+                ? this.getCircleMapViewLabel()
+                : `${this.useSharps ? '♯' : '♭'} · ${this.showDegrees ? 'Degrees' : 'Notes'}`;
         }
 
         if (groupId === 'mark-notes') {
@@ -4424,7 +4595,6 @@ class FretboardVisualizer {
 
         if (!noteEntries.length) return [];
 
-        noteEntries.sort((a, b) => a.midi - b.midi);
         const baseSequence = noteEntries.map((entry) => entry.note);
         const direction = document.getElementById('directionBtn')?.dataset.direction || 'up';
 

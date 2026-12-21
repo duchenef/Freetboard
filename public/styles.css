@@ -84,7 +84,12 @@ header {
 
 .identity-row {
     justify-content: space-between;
+    align-items: flex-end;
     gap: 12px;
+}
+
+.identity-row .tempo-cluster {
+    flex: 0 0 auto;
 }
 
 .title-container {
@@ -158,7 +163,6 @@ header {
 .reset-btn,
 .metronome-btn,
 .notation-btn,
-.handedness-btn,
 .tune-btn,
 .instrument-btn,
 .key-btn,
@@ -198,7 +202,6 @@ header {
 .interval-btn.active,
 .string-toggle-btn.active,
 .metronome-btn.active,
-.handedness-btn.active,
 .notation-btn.active {
     background: var(--accent);
     border-color: var(--accent);
@@ -211,7 +214,6 @@ header {
 .reset-btn:hover,
 .metronome-btn:hover,
 .notation-btn:hover,
-.handedness-btn:hover,
 .tune-btn:hover,
 .instrument-btn:hover,
 .key-btn:hover,
@@ -235,7 +237,6 @@ header {
 .interval-btn.active:hover,
 .string-toggle-btn.active:hover,
 .metronome-btn.active:hover,
-.handedness-btn.active:hover,
 .notation-btn.active:hover {
     background: var(--accent-hover);
 }
@@ -267,6 +268,7 @@ header {
     font-weight: 500;
 }
 
+.share-btn,
 .export-btn,
 .settings-toggle,
 .reset-btn {
@@ -277,6 +279,19 @@ header {
     justify-content: center;
     padding: 0;
     position: relative;
+}
+
+.share-btn {
+    width: auto;
+    min-width: var(--control-h);
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--raised);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .donate-btn {
@@ -325,21 +340,52 @@ header {
     gap: 10px;
 }
 
-.pattern-cluster {
-    flex: 1 1 360px;
-    min-width: min(100%, 240px);
+.player-cluster {
+    flex: 1 1 280px;
+    min-width: min(100%, 280px);
 }
 
-.pattern-output {
+.player-panel {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    gap: 6px;
     min-width: 0;
     width: 100%;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.player-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.player-panel .button-group {
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-sizing: border-box;
 }
 
 .pattern-controls {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+}
+
+.player-cluster:not(.collapsed) .player-panel {
+    flex: 1 1 auto;
+}
+
+.player-panel .note-sequence-display {
+    margin-top: auto;
 }
 
 .practice-cluster {
@@ -407,7 +453,7 @@ button.practice-label {
 }
 
 .practice-cluster.collapsed,
-.pattern-cluster.collapsed {
+.player-cluster.collapsed {
     flex: 0 0 auto;
     min-width: 0;
     width: auto;
@@ -508,19 +554,20 @@ button.practice-label {
 }
 
 .note-sequence-display {
-    flex: 1 1 160px;
-    width: auto;
-    min-width: 120px;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
     min-height: 34px;
     height: 34px;
     padding: 0 10px;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
+    border-radius: 8px;
+    background: var(--raised);
     color: var(--text);
     overflow: hidden;
     display: flex;
     align-items: center;
+    box-sizing: border-box;
 }
 
 .sequence-ribbon-track {
@@ -540,7 +587,7 @@ button.practice-label {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 34px;
+    min-width: 52px;
     height: 24px;
     padding: 0 8px;
     border-radius: 999px;
@@ -580,6 +627,20 @@ button.practice-label {
 .scale-selector .practice-cluster,
 .chord-selector .practice-cluster {
     width: 100%;
+}
+
+.scale-key-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 18px;
+    width: 100%;
+}
+
+.scale-selector .scale-key-row .practice-cluster,
+.chord-selector .key-cluster {
+    width: auto;
+    flex: 0 1 auto;
 }
 
 .scale-overlay-row {
@@ -642,6 +703,7 @@ button.practice-label {
 .melodic-minor-dropdown,
 .harmonic-minor-dropdown,
 .pentatonic-dropdown,
+.symmetrical-dropdown,
 .special-scales-dropdown,
 .special-chords-dropdown,
 .overlay-chords-dropdown {
@@ -654,7 +716,7 @@ button.practice-label {
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    min-width: 190px;
+    min-width: 220px;
     max-height: min(360px, 60vh);
     overflow-y: auto;
     padding: 6px;
@@ -669,6 +731,7 @@ button.practice-label {
 .melodic-minor-dropdown:hover .dropdown-content,
 .harmonic-minor-dropdown:hover .dropdown-content,
 .pentatonic-dropdown:hover .dropdown-content,
+.symmetrical-dropdown:hover .dropdown-content,
 .special-scales-dropdown:hover .dropdown-content,
 .special-chords-dropdown:hover .dropdown-content,
 .overlay-chords-dropdown:hover .dropdown-content,
@@ -676,6 +739,7 @@ button.practice-label {
 .melodic-minor-dropdown.open .dropdown-content,
 .harmonic-minor-dropdown.open .dropdown-content,
 .pentatonic-dropdown.open .dropdown-content,
+.symmetrical-dropdown.open .dropdown-content,
 .special-scales-dropdown.open .dropdown-content,
 .special-chords-dropdown.open .dropdown-content,
 .overlay-chords-dropdown.open .dropdown-content,
@@ -800,9 +864,20 @@ button.practice-label {
 .tuning-end {
     display: flex;
     align-items: flex-start;
+    justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 8px;
     margin-left: auto;
     min-width: 0;
+}
+
+.map-cluster {
+    flex: 0 0 auto;
+    margin-left: 8px;
+}
+
+.map-view-btn {
+    min-width: 4.6em;
 }
 
 .mark-notes {
@@ -811,6 +886,21 @@ button.practice-label {
 
 .instrument-cluster {
     position: relative;
+}
+
+.instrument-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.guitar-voice-btn {
+    min-width: 5.6em;
+}
+
+.instrument-cluster.voice-unavailable .guitar-voice-btn,
+.player-cluster.voice-unavailable .guitar-voice-btn {
+    display: none;
 }
 
 .instrument-btn {
@@ -835,7 +925,6 @@ button.practice-label {
     transform: translateY(-40%);
 }
 
-.handedness-btn,
 .notation-btn,
 .tune-btn {
     padding: 0 10px;
@@ -856,7 +945,95 @@ button.practice-label {
     gap: 8px;
 }
 
-.key-selector {
+.key-cluster {
+    position: relative;
+    z-index: 20;
+}
+
+.key-wheel {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: var(--control-h);
+    padding: 1px 2px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.key-wheel-step,
+.key-wheel-side,
+.key-wheel-current {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.key-wheel-step {
+    min-width: 28px;
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.key-wheel-step:hover,
+.key-wheel-side:hover {
+    background: #353535;
+    color: var(--text);
+}
+
+.key-wheel-face {
+    display: grid;
+    grid-template-columns: 30px 44px 30px;
+    align-items: center;
+    min-height: 0;
+    height: 100%;
+    cursor: ew-resize;
+    user-select: none;
+    touch-action: pan-y;
+    outline: none;
+}
+
+.key-wheel-face:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--accent);
+    border-radius: 8px;
+}
+
+.key-wheel-side {
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.key-wheel-current {
+    min-width: 44px;
+    min-height: 0;
+    height: 26px;
+    padding: 0 6px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.key-wheel-current:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.key-selector,
+.key-wheel-menu {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -868,6 +1045,23 @@ button.practice-label {
     border-radius: 10px;
 }
 
+.key-wheel-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 55;
+    grid-template-columns: repeat(4, 36px);
+    gap: 4px;
+    padding: 6px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.key-wheel.open .key-wheel-menu {
+    display: grid;
+}
+
 .key-btn {
     min-width: 30px;
     min-height: 26px;
@@ -876,6 +1070,17 @@ button.practice-label {
     background: transparent;
     font-size: 12px;
     font-weight: 600;
+}
+
+.key-wheel-menu .key-btn {
+    min-width: 36px;
+    background: var(--raised);
+}
+
+.key-wheel-menu .key-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
 }
 
 .instrument-options {
@@ -1353,7 +1558,7 @@ button.practice-label {
     right: 0;
     top: calc(100% + 8px);
     width: min(320px, 86vw);
-    max-height: min(520px, 70vh);
+    max-height: min(640px, 78vh);
     overflow-y: auto;
     padding: 14px;
     background: var(--surface);
@@ -1382,13 +1587,19 @@ button.practice-label {
     font-size: 13px;
 }
 
-.settings-field select {
+.settings-field select,
+.settings-field input[type="range"] {
     height: 32px;
     padding: 0 8px;
     border: 1px solid var(--line);
     border-radius: 7px;
     background: var(--raised);
     color: var(--text);
+}
+
+.settings-field input[type="range"] {
+    padding: 0;
+    accent-color: var(--accent);
 }
 
 .settings-check {
@@ -1475,7 +1686,6 @@ button.practice-label {
 
 .notation-btn[data-tooltip="sharp-flat"]::after,
 .notation-btn[data-tooltip="notes-degrees"]::after,
-#handednessToggle::after,
 .global-tuning-controls::after,
 #decreaseTempo::after,
 #increaseTempo::after,
@@ -1510,7 +1720,6 @@ button.practice-label {
 
 .notation-btn[data-tooltip="sharp-flat"]::after { content: "Toggle sharp and flat notation"; }
 .notation-btn[data-tooltip="notes-degrees"]::after { content: "Toggle note names and degrees"; }
-#handednessToggle::after { content: "Switch left-handed and right-handed layout"; }
 .global-tuning-controls::after { content: "Adjust global tuning"; }
 #decreaseTempo::after { content: "Click: -5 BPM, double click: -1 BPM"; }
 #increaseTempo::after { content: "Click: +5 BPM, double click: +1 BPM"; }
@@ -1529,7 +1738,6 @@ button.practice-label {
 
 .notation-btn[data-tooltip="sharp-flat"]:hover::after,
 .notation-btn[data-tooltip="notes-degrees"]:hover::after,
-#handednessToggle:hover::after,
 .global-tuning-controls:hover::after,
 #decreaseTempo:hover::after,
 #increaseTempo:hover::after,
@@ -1560,7 +1768,7 @@ button.practice-label {
     }
 
     .identity-row {
-        align-items: stretch;
+        align-items: flex-end;
     }
 
     .view-title-input,
@@ -1573,17 +1781,18 @@ button.practice-label {
         margin-left: auto;
     }
 
-    .pattern-cluster {
+    .player-cluster {
         flex-basis: 100%;
     }
 
     .tuning-end {
-        margin-left: 0;
-        width: 100%;
+        margin-left: auto;
+        justify-content: flex-end;
         flex-wrap: wrap;
     }
 
-    .key-selector {
+    .key-selector,
+    .key-wheel {
         margin-left: 0;
         flex: 0 1 auto;
         width: auto;
@@ -1608,5 +1817,225 @@ button.practice-label {
     .note-circle {
         width: min(22px, 82%);
         font-size: 9px;
+    }
+}
+
+.practice-tools-row {
+    align-items: stretch;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.drums-cluster {
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+}
+
+.changes-cluster {
+    flex: 0 0 auto;
+    width: 332px;
+    max-width: 100%;
+}
+
+.drums-panel,
+.changes-panel,
+.custom-scale-save {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.drums-panel,
+.changes-panel {
+    width: 332px;
+    max-width: 100%;
+}
+
+.drums-controls {
+    display: flex;
+    align-self: stretch;
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+}
+
+.changes-controls,
+.map-controls {
+    flex-wrap: wrap;
+}
+
+.drum-steps-value {
+    min-width: 28px;
+    justify-content: center;
+    padding: 0 6px;
+}
+
+.progression-input,
+.custom-scale-name {
+    height: 26px;
+    min-width: 132px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--raised);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.changes-panel .progression-input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.progression-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.progression-display,
+.saved-custom-scales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 24px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.progression-chip,
+.saved-scale-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--raised);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.progression-chip.current {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+}
+
+.progression-bar {
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 2px;
+}
+
+.saved-scale-btn {
+    cursor: pointer;
+}
+
+.drum-grid {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.drum-row {
+    display: grid;
+    grid-template-columns: 28px repeat(var(--drum-steps, 16), minmax(12px, 1fr));
+    gap: 3px;
+    align-items: center;
+}
+
+.drum-mute {
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.drum-mute.muted {
+    color: #666;
+    text-decoration: line-through;
+}
+
+.drum-step {
+    width: 100%;
+    min-width: 0;
+    height: 16px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #262626;
+    cursor: pointer;
+}
+
+.drum-step.on {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.drum-step.beat {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.drum-step.current {
+    outline: 1px solid #fff;
+}
+
+.fret-number {
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1;
+}
+
+.fret-caged-letter {
+    color: rgba(255, 213, 79, 0.55);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.note-circle.finger-number {
+    font-size: 12px;
+}
+
+.note-circle.box-out,
+.position.box-out .note-circle {
+    opacity: 0.22;
+}
+
+.share-btn.copied {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.custom-intervals {
+    align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+    .drums-cluster,
+    .changes-cluster,
+    .player-cluster {
+        flex-basis: 100%;
+    }
+
+    .drums-cluster,
+    .changes-cluster {
+        width: max-content;
+        max-width: 100%;
     }
 }

@@ -1154,12 +1154,90 @@ class FretboardVisualizer {
 
     applyFretRange() {
         if (!this.fretboard) return;
+        if (!this.fretboard.classList.contains('fret-zoomed')) this.rememberFullRangeFretMetrics();
         this.fretboard.querySelectorAll('.position, .fret-number[data-fret], .fret-marker[data-fret]').forEach((cell) => {
             const fret = parseInt(cell.dataset.position ?? cell.dataset.fret, 10);
             const disabled = Number.isNaN(fret) || !this.isFretVisible(fret);
             cell.classList.toggle('fret-disabled', disabled);
         });
+        this.syncFretZoom();
         this.syncFretRangeControls();
+    }
+
+    isFretRangeZoomed() {
+        return this.fretStart > 0 || this.fretEnd < this.frets;
+    }
+
+    ensureFretZoomObserver() {
+        if (!this.container || typeof ResizeObserver === 'undefined') return;
+        if (!this.fretZoomObserver) {
+            this.fretZoomObserver = new ResizeObserver(() => {
+                const width = this.container.getBoundingClientRect().width;
+                if (this.fretZoomLastWidth && Math.abs(width - this.fretZoomLastWidth) < 0.5) return;
+                this.fretZoomLastWidth = width;
+                if (!this.isFretRangeZoomed()) {
+                    this.rememberFullRangeFretMetrics();
+                    return;
+                }
+                this.syncFretZoom(true);
+            });
+            this.fretZoomObserver.observe(this.container);
+        }
+        if (this.fretboard && this.fretZoomObservedBoard !== this.fretboard) {
+            if (this.fretZoomObservedBoard) this.fretZoomObserver.unobserve(this.fretZoomObservedBoard);
+            this.fretZoomObserver.observe(this.fretboard);
+            this.fretZoomObservedBoard = this.fretboard;
+        }
+    }
+
+    rememberFullRangeFretMetrics() {
+        if (!this.fretboard || this.fretboard.classList.contains('fret-zoomed')) return;
+        const cell = this.fretboard.querySelector('.position');
+        const note = this.fretboard.querySelector('.note-circle');
+        if (cell) this.fullRangeFretCellSize = cell.getBoundingClientRect().height;
+        if (note) this.fullRangeNoteSize = parseFloat(window.getComputedStyle(note).width) || this.fullRangeNoteSize;
+        this.fullRangeBoardWidth = this.fretboard.getBoundingClientRect().width;
+        this.fretZoomLastWidth = this.container?.getBoundingClientRect().width || this.fretZoomLastWidth;
+    }
+
+    getFullRangeFretCellSize(fromCurrentLayout = false) {
+        if (!fromCurrentLayout && this.fullRangeFretCellSize) return this.fullRangeFretCellSize;
+        if (!this.fretboard) return this.fullRangeFretCellSize || 0;
+        const columns = window.getComputedStyle(this.fretboard).gridTemplateColumns
+            .split(' ')
+            .map((value) => parseFloat(value))
+            .filter((value) => Number.isFinite(value));
+        const fretArea = columns.slice(1).reduce((sum, value) => sum + value, 0);
+        return fretArea / this.getFretCount();
+    }
+
+    syncFretZoom(fromResize = false) {
+        if (!this.fretboard) return;
+        this.ensureFretZoomObserver();
+        const fullCount = this.getFretCount();
+        const visibleCount = Math.max(1, this.fretEnd - this.fretStart + 1);
+        const zoomed = visibleCount < fullCount;
+        this.fretboard.classList.toggle('fret-zoomed', zoomed);
+        this.fretboard.style.gridTemplateColumns = `auto repeat(${zoomed ? visibleCount : fullCount}, minmax(0, 1fr))`;
+
+        if (!zoomed) {
+            this.fretboard.style.removeProperty('--fret-cell-size');
+            this.fretboard.style.removeProperty('--note-dot-size');
+            this.rememberFullRangeFretMetrics();
+            return;
+        }
+
+        const fullCell = Math.max(0, this.getFullRangeFretCellSize(fromResize || !this.fullRangeFretCellSize));
+        const mobile = window.matchMedia('(max-width: 640px)').matches;
+        const fallbackNote = mobile ? Math.min(22, fullCell * 0.82) : Math.min(28, fullCell * 0.78);
+        const noteSize = (!fromResize && this.fullRangeNoteSize) ? this.fullRangeNoteSize : fallbackNote;
+
+        this.fretboard.style.setProperty('--fret-cell-size', `${fullCell}px`);
+        this.fretboard.style.setProperty('--note-dot-size', `${noteSize}px`);
+        if (fromResize) {
+            this.fullRangeFretCellSize = fullCell;
+            this.fullRangeNoteSize = noteSize;
+        }
     }
 
     setFretWindow(start, end) {

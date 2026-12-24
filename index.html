@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Jolly+Lodger&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./public/styles.css?v=design44">
+    <link rel="stylesheet" href="./public/styles.css?v=design46">
 </head>
 <body>
     <div class="container">
@@ -31,6 +31,8 @@
                                 <button type="button" class="version-history-close" aria-label="Close version history">Close</button>
                             </div>
                             <div class="version-history-list">
+                                <div class="version-entry">3.4.41 (261224)<span class="version-desc">Fret range zooms the neck horizontally without changing height or note size</span></div>
+                                <div class="version-entry">3.4.40 (261224)<span class="version-desc">Beat, Chord changes, and Pattern generator sit beneath the fretboard</span></div>
                                 <div class="version-entry">3.4.39 (261221)<span class="version-desc">Backing style can be Off for bass only; Pulse plays every beat</span></div>
                                 <div class="version-entry">3.4.38 (261221)<span class="version-desc">Chord changes start on the downbeat when a beat is running</span></div>
                                 <div class="version-entry">3.4.37 (261221)<span class="version-desc">Pattern generator starts on the downbeat when a beat is running</span></div>
@@ -294,68 +296,6 @@
                 </div>
             </div>
 
-            <div class="practice-row practice-tools-row">
-                <div class="practice-cluster drums-cluster">
-                    <span class="practice-label">Beat</span>
-                    <div class="drums-panel">
-                        <div class="button-group drums-controls">
-                            <button id="drumsToggle" class="metronome-btn" type="button" aria-pressed="false">Off</button>
-                            <button id="drumPresetBtn" class="metronome-btn" type="button" title="Drum style">Rock</button>
-                            <button id="drumKitBtn" class="metronome-btn" type="button" title="Drum kit">Studio</button>
-                            <button id="drumStepsDec" class="metronome-btn" type="button" aria-label="Fewer drum steps">-</button>
-                            <button id="drumStepsBtn" class="metronome-btn drum-steps-value" type="button" title="Drum steps" aria-label="Drum steps">16</button>
-                            <button id="drumStepsInc" class="metronome-btn" type="button" aria-label="More drum steps">+</button>
-                        </div>
-                        <div id="drumGrid" class="drum-grid" aria-label="Drum pattern"></div>
-                    </div>
-                </div>
-                <div class="practice-cluster changes-cluster">
-                    <span class="practice-label">Chord changes</span>
-                    <div class="changes-panel">
-                        <div class="button-group changes-controls">
-                            <button id="backingToggle" class="metronome-btn" type="button" aria-pressed="false" title="Backing">Off</button>
-                            <button id="progressionPresetBtn" class="metronome-btn" type="button" title="Progression preset">Preset</button>
-                            <button id="changeRateBtn" class="metronome-btn" type="button" title="Chord length when there are no bar lines">Bar</button>
-                            <button id="backingStyleBtn" class="metronome-btn" type="button" title="Backing style">Chords</button>
-                            <button id="backingVoiceBtn" class="metronome-btn" type="button" title="Backing sound">Pad</button>
-                            <button id="bassBtn" class="metronome-btn" type="button" title="Bass">Bass</button>
-                        </div>
-                        <input id="progressionInput" class="progression-input" type="text" spellcheck="false" placeholder="C G | Am - | F:2    | bar,  - hold,  :2 beats" aria-label="Chord progression" title="Spaces separate chords. | starts a new bar. - holds the last chord. :2 lasts 2 beats.">
-                        <p class="progression-hint">| starts a bar &nbsp;&nbsp; - holds the chord &nbsp;&nbsp; :2 lasts 2 beats</p>
-                        <div id="progressionDisplay" class="progression-display" aria-live="polite">No changes</div>
-                    </div>
-                </div>
-                <div class="practice-cluster player-cluster">
-                    <span class="practice-label">Pattern generator</span>
-                    <div class="player-panel">
-                        <div class="button-group playback-controls">
-                            <button id="countInToggle" class="metronome-btn" type="button" aria-label="Count-in off" aria-pressed="false">
-                                <img src="./public/icons/count-in.svg" alt="" class="button-icon">
-                            </button>
-                            <button id="stepPrevBtn" class="metronome-btn" type="button" aria-label="Previous path note">&#9664;</button>
-                            <button id="playScale" class="metronome-btn" type="button" aria-label="Play current scale">▶</button>
-                            <button id="stepNextBtn" class="metronome-btn" type="button" aria-label="Next path note">&#9654;</button>
-                            <button id="loopPlayback" class="metronome-btn" type="button" aria-label="Loop playback off" aria-pressed="false">
-                                <img src="./public/icons/loop.svg" alt="" class="button-icon">
-                            </button>
-                            <button id="guitarVoicePlayBtn" class="metronome-btn guitar-voice-btn" type="button" title="Guitar sound">Acoustic</button>
-                        </div>
-                        <div class="player-block">
-                            <div class="button-group playback-controls pattern-controls">
-                                <button id="notesPerBeat" class="metronome-btn" type="button" aria-label="Notes per beat" title="Notes per beat">1/4</button>
-                                <button id="octaveRange" class="metronome-btn" type="button" aria-label="Octave range" title="Octave range">1 Oct</button>
-                                <button id="directionBtn" class="metronome-btn" type="button" aria-label="Playback direction" title="Playback direction">Up</button>
-                                <button id="patternBtn" class="metronome-btn" type="button" aria-label="Number of notes in pattern" title="Number of notes in pattern">1</button>
-                                <button id="intervalBtn" class="metronome-btn" type="button" aria-label="Degree jump between patterns" title="Degree jump between patterns">1st</button>
-                                <button id="permLeft" class="metronome-btn" type="button" aria-label="Previous permutation">&#9664;</button>
-                                <button id="permDisplay" class="metronome-btn" type="button" aria-label="Permutation">1234</button>
-                                <button id="permRight" class="metronome-btn" type="button" aria-label="Next permutation">&#9654;</button>
-                            </div>
-                        </div>
-                        <div id="noteSequenceDisplay" class="note-sequence-display" aria-live="polite">Sequence preview appears here</div>
-                    </div>
-                </div>
-            </div>
         </header>
 
         <div class="controls">
@@ -730,9 +670,72 @@
 
             <div id="fretboard"></div>
         </div>
+
+        <div class="practice-row practice-tools-row">
+            <div class="practice-cluster drums-cluster">
+                <span class="practice-label">Beat</span>
+                <div class="drums-panel">
+                    <div class="button-group drums-controls">
+                        <button id="drumsToggle" class="metronome-btn" type="button" aria-pressed="false">Off</button>
+                        <button id="drumPresetBtn" class="metronome-btn" type="button" title="Drum style">Rock</button>
+                        <button id="drumKitBtn" class="metronome-btn" type="button" title="Drum kit">Studio</button>
+                        <button id="drumStepsDec" class="metronome-btn" type="button" aria-label="Fewer drum steps">-</button>
+                        <button id="drumStepsBtn" class="metronome-btn drum-steps-value" type="button" title="Drum steps" aria-label="Drum steps">16</button>
+                        <button id="drumStepsInc" class="metronome-btn" type="button" aria-label="More drum steps">+</button>
+                    </div>
+                    <div id="drumGrid" class="drum-grid" aria-label="Drum pattern"></div>
+                </div>
+            </div>
+            <div class="practice-cluster changes-cluster">
+                <span class="practice-label">Chord changes</span>
+                <div class="changes-panel">
+                    <div class="button-group changes-controls">
+                        <button id="backingToggle" class="metronome-btn" type="button" aria-pressed="false" title="Backing">Off</button>
+                        <button id="progressionPresetBtn" class="metronome-btn" type="button" title="Progression preset">Preset</button>
+                        <button id="changeRateBtn" class="metronome-btn" type="button" title="Chord length when there are no bar lines">Bar</button>
+                        <button id="backingStyleBtn" class="metronome-btn" type="button" title="Backing style">Chords</button>
+                        <button id="backingVoiceBtn" class="metronome-btn" type="button" title="Backing sound">Pad</button>
+                        <button id="bassBtn" class="metronome-btn" type="button" title="Bass">Bass</button>
+                    </div>
+                    <input id="progressionInput" class="progression-input" type="text" spellcheck="false" placeholder="C G | Am - | F:2    | bar,  - hold,  :2 beats" aria-label="Chord progression" title="Spaces separate chords. | starts a new bar. - holds the last chord. :2 lasts 2 beats.">
+                    <p class="progression-hint">| starts a bar &nbsp;&nbsp; - holds the chord &nbsp;&nbsp; :2 lasts 2 beats</p>
+                    <div id="progressionDisplay" class="progression-display" aria-live="polite">No changes</div>
+                </div>
+            </div>
+            <div class="practice-cluster player-cluster">
+                <span class="practice-label">Pattern generator</span>
+                <div class="player-panel">
+                    <div class="button-group playback-controls">
+                        <button id="countInToggle" class="metronome-btn" type="button" aria-label="Count-in off" aria-pressed="false">
+                            <img src="./public/icons/count-in.svg" alt="" class="button-icon">
+                        </button>
+                        <button id="stepPrevBtn" class="metronome-btn" type="button" aria-label="Previous path note">&#9664;</button>
+                        <button id="playScale" class="metronome-btn" type="button" aria-label="Play current scale">▶</button>
+                        <button id="stepNextBtn" class="metronome-btn" type="button" aria-label="Next path note">&#9654;</button>
+                        <button id="loopPlayback" class="metronome-btn" type="button" aria-label="Loop playback off" aria-pressed="false">
+                            <img src="./public/icons/loop.svg" alt="" class="button-icon">
+                        </button>
+                        <button id="guitarVoicePlayBtn" class="metronome-btn guitar-voice-btn" type="button" title="Guitar sound">Acoustic</button>
+                    </div>
+                    <div class="player-block">
+                        <div class="button-group playback-controls pattern-controls">
+                            <button id="notesPerBeat" class="metronome-btn" type="button" aria-label="Notes per beat" title="Notes per beat">1/4</button>
+                            <button id="octaveRange" class="metronome-btn" type="button" aria-label="Octave range" title="Octave range">1 Oct</button>
+                            <button id="directionBtn" class="metronome-btn" type="button" aria-label="Playback direction" title="Playback direction">Up</button>
+                            <button id="patternBtn" class="metronome-btn" type="button" aria-label="Number of notes in pattern" title="Number of notes in pattern">1</button>
+                            <button id="intervalBtn" class="metronome-btn" type="button" aria-label="Degree jump between patterns" title="Degree jump between patterns">1st</button>
+                            <button id="permLeft" class="metronome-btn" type="button" aria-label="Previous permutation">&#9664;</button>
+                            <button id="permDisplay" class="metronome-btn" type="button" aria-label="Permutation">1234</button>
+                            <button id="permRight" class="metronome-btn" type="button" aria-label="Next permutation">&#9654;</button>
+                        </div>
+                    </div>
+                    <div id="noteSequenceDisplay" class="note-sequence-display" aria-live="polite">Sequence preview appears here</div>
+                </div>
+            </div>
+        </div>
     </div>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-    <script src="./public/app.js?v=design44"></script>
-    <script src="./public/practice.js?v=design44"></script>
+    <script src="./public/app.js?v=design46"></script>
+    <script src="./public/practice.js?v=design46"></script>
 </body>
 </html>

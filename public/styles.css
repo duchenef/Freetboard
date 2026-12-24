@@ -1502,6 +1502,36 @@ button.practice-label {
     display: none;
 }
 
+.fretboard.fret-zoomed .fret-range {
+    grid-template-columns: minmax(0, auto) 1fr;
+}
+
+@supports (grid-template-columns: subgrid) {
+    .fretboard.fret-zoomed .fret-range {
+        grid-template-columns: minmax(0, auto) 1fr;
+    }
+}
+
+.fretboard.fret-zoomed .position.fret-disabled,
+.fretboard.fret-zoomed .fret-number.fret-disabled,
+.fretboard.fret-zoomed .fret-marker.fret-disabled {
+    display: none;
+}
+
+.fretboard.fret-zoomed .position,
+.fretboard.fret-zoomed .string-header {
+    height: var(--fret-cell-size);
+}
+
+.fretboard.fret-zoomed .position {
+    aspect-ratio: auto;
+}
+
+.fretboard.fret-zoomed .note-circle {
+    width: var(--note-dot-size, 28px);
+    height: var(--note-dot-size, 28px);
+}
+
 .dot,
 .double-dot::before,
 .double-dot::after {
@@ -1824,6 +1854,7 @@ button.practice-label {
     align-items: stretch;
     gap: 10px;
     flex-wrap: wrap;
+    width: 100%;
 }
 
 .drums-cluster {

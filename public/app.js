@@ -17,7 +17,7 @@ class FretboardVisualizer {
         this.cagedTonePositions = new Set();
         this.cagedWindows = [];
         this.fretStart = 0;
-        this.fretEnd = 24;
+        this.fretEnd = this.getDefaultFretEnd();
         this.currentStringGroup = '123';
         this.useSharps = true; // Default to sharp notation
         this.showDegrees = false; // Default to note names
@@ -1123,6 +1123,14 @@ class FretboardVisualizer {
 
     getFretCount() {
         return this.frets + 1;
+    }
+
+    isPhoneViewport() {
+        return window.matchMedia('(max-width: 640px)').matches;
+    }
+
+    getDefaultFretEnd() {
+        return this.isPhoneViewport() ? Math.min(12, this.frets) : this.frets;
     }
 
     syncFretRangeControls() {
